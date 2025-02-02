@@ -1,0 +1,218 @@
+* {
+    margin: 3;
+    padding: 0;
+    box-sizing: border-box;
+}
+.top-buttons {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #ffffff;
+    color: #333;
+    display: flex;
+}
+#dental-configurator-container {
+    height: 500px; /* Увеличиваем высоту секции */
+    margin-top: 50px; /* Отодвигаем секцию вниз */
+    display: block; /* Убедитесь, что блок видим */
+    position: relative; /* Чтобы элемент не был перекрыт */
+    z-index: 10; /* Для того чтобы он был выше других элементов */
+}
+.sidebar {
+    width: 220px; /* Уменьшаем ширину */
+    background-color: #c0c0c0; /* Меняем цвет фона */
+    padding: 20px;
+    position: fixed;
+    height: 100vh;
+    top: 80px; /* Отступ сверху для заголовка */
+    z-index: 1000; /* Ставим высокий z-index для перекрытия других элементов */
+}
+
+.sidebar h2 {
+    margin-bottom: 40px; /* Уменьшаем отступ */
+    color: #00325c; /* Меняем цвет текста */
+}
+
+.sidebar nav ul {
+    list-style-type: none; /* Убираем маркеры списка */
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 20px; /* Увеличиваем расстояние между пунктами */
+}
+
+.sidebar nav ul li a {
+    color: #00325c; /* Цвет текста */
+    text-decoration: none; /* Убираем подчеркивание ссылок */
+    font-size: 20px; /* Размер текста */
+    display: block; /* Заставляем элементы занимать всю строку */
+    padding: 10px; /* Добавляем внутренние отступы */
+    border-radius: 5px; /* Скругляем углы */
+    background-color: #e4e4e4; /* Добавляем фон */
+    transition: background-color 0.3s ease, color 0.3s ease; /* Анимация изменения цвета */
+}
+
+.sidebar nav ul li a:hover {
+    background-color: #797979; /* Цвет при наведении */
+    color: white; /* Цвет текста при наведении */
+}
+
+.sidebar nav ul li a.active {
+    font-weight: bold; /* Жирный шрифт для активного элемента */
+    color: #ffffff; /* Белый цвет текста */
+    background-color: #00325c; /* Темный фон для активного элемента */
+}
+
+/* Контейнер с отступом для меню */
+.container {
+    margin-left: 270px;
+    padding: 20px;
+}
+
+/* Секции */
+/* Стиль секций */
+.section {
+    margin-bottom: 30px;
+    font-family: Arial, sans-serif;
+    width: 250%;
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    background-color: #f9f9f9;
+    border-spacing: 0 25px;
+    padding: 20px;
+}
+
+/* Таблица внутри секции */
+.section table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Заголовки таблицы */
+.section table th {
+    background-color: #0056b3;
+    color: white;
+    padding: 10px;
+    font-size: 16px;
+    border-bottom: 2px solid #ddd;
+}
+
+/* Ячейки таблицы */
+.section table td {
+    padding: 10px;
+    font-size: 14px;
+    color: #555;
+    border-bottom: 1px dashed #ddd;
+}
+
+/* Чередование цвета строк */
+.section table tr:nth-child(even) {
+    background-color: #f1f1f1;
+}
+
+/* Убираем последний разделитель */
+.section table tr:last-child td {
+    border-bottom: none;
+}
+
+
+canvas {
+    border: 1px solid #000;
+    max-width: 100%;
+    display: block;
+    margin-top: 20px;
+}
+
+.upload-label {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background-color: #0056b3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #00c3ff;
+}
+
+
+/* Убедитесь, что класс .hidden действительно скрывает элементы */
+.hidden {
+    display: none !important; /* Возможно, нужно использовать !important */
+}
+
+/* Убедитесь, что конфигуратор имеет правильные стили */
+#dental-configurator {
+    display: block;
+    visibility: visible;
+}
+
+#photoUpload {
+    display: none;
+}
+.photo_patient {
+    position: relative; /* Родительский контейнер для позиционирования кнопки */
+    display: inline-block; /* Чтобы размер подстраивался под изображение */
+}
+
+#patient-photo {
+    display: block; /* Изображение ведёт себя как блочный элемент */
+    width: 95%; /* Занимает 95% ширины родительского контейнера */
+    max-width: 100%; /* Гарантирует, что изображение не выйдет за пределы */
+    height: auto; /* Сохраняет пропорции изображения */
+    margin: 0 auto; /* Центрирует изображение */
+    color: #000;
+    border-radius: 8px; /* Лёгкие закругления углов */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Тень для эффекта */
+    font-size: 20px;
+}
+
+.v-button {
+    position: absolute; /* Абсолютное позиционирование внутри родителя */
+    top: 10px; /* Расстояние от верхнего края изображения */
+    right: 0px; /* Расстояние от правого края изображения */
+    background-color: #c6c6c6; /* Зеленый цвет фона */
+    color: rgb(0, 0, 0); /* Цвет текста */
+    font-size: 18px; /* Размер текста */
+    font-weight: bold; /* Жирный шрифт */
+    border: none; /* Убираем границы */
+    border-radius: 50%; /* Делаем кнопку круглой */
+    width: 35px; /* Размер кнопки */
+    height: 35px; /* Размер кнопки */
+    display: flex; /* Центрирование текста внутри кнопки */
+    align-items: center; 
+    justify-content: center; 
+    cursor: pointer; /* Указатель при наведении */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2); /* Лёгкая тень */
+    transition: background-color 0.3s ease; /* Анимация при наведении */
+}
+
+/* Изменение размера текста */
+.v-button:hover {
+    background-color: #9f9f9f; /* Более яркий цвет при наведении */
+}
+
+.v-button span {
+    font-size: 1rem; /* Устанавливаем размер текста */
+    font-weight: bold; /* Жирный текст */
+}

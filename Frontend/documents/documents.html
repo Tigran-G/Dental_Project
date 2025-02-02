@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Документы</title>
+    <link rel="stylesheet" href="documents.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="../Pacient/patients.html">Пациенты</a></li>
+                <li><a href="../schedule/schedule.html">Расписание</a></li>
+                <li><a href="../finance/finance.html">Финансы</a></li>
+                <li><a href="../warehouse/warehouse.html">Склад</a></li>
+                <li><a href="../documents/documents.html" class="active">Документы</a></li>
+                <li><a href="../settings/settings.html">Настройки</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Управление документами</h1>
+            <p>Хранение и управление документацией клиники</p>
+        </header>
+
+        <!-- Общая информация -->
+        <section class="statistics">
+            <h2>Общая информация</h2>
+            <p><strong>Общее количество документов:</strong> <span id="total-documents">0</span></p>
+        </section>
+
+        <!-- Таблица документов -->
+        <section class="documents">
+            <h2>Список документов</h2>
+            <button id="add-document-button">Добавить документ</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Тип</th>
+                        <th>Дата добавления</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="documents-table">
+                    <!-- Данные будут добавлены динамически -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Форма добавления -->
+        <section id="add-document-form" class="hidden">
+            <h2>Добавить документ</h2>
+            <label for="document-name">Название:</label>
+            <input type="text" id="document-name">
+            <label for="document-type">Тип:</label>
+            <select id="document-type">
+                <option value="Отчет">Отчет</option>
+                <option value="Финансовый">Финансовый</option>
+                <option value="Пациент">Пациент</option>
+                <option value="Другое">Другое</option>
+            </select>
+            <label for="document-file">Файл:</label>
+            <input type="file" id="document-file">
+            <button id="save-document">Сохранить</button>
+            <button id="cancel-add-document">Отмена</button>
+        </section>
+    </main>
+
+    <script src="documents.js"></script>
+</body>
+</html>

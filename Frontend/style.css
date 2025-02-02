@@ -1,0 +1,195 @@
+/* Общий стиль */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f7f8f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+/* Сайдбар */
+.sidebar {
+    width: 220px;
+    background-color: #c0c0c0;
+    padding: 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.sidebar nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.sidebar nav ul li {
+    margin-bottom: 20px;
+}
+
+.sidebar nav ul li a {
+    color: #163e4f;
+    text-decoration: none;
+    font-size: 18px;
+}
+
+.sidebar nav ul li a.active {
+    font-weight: bold;
+    color: #00325c;
+}
+
+/* Основной контент */
+main {
+    margin-left: 250px;
+    padding: 20px;
+    width: calc(100% - 270px);
+}
+
+/* Заголовок */
+header h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+/* Поле поиска */
+.search-bar {
+    padding: 10px;
+    font-size: 16px;
+    width: 300px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+}
+
+/* Список пациентов */
+.patients-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.patient {
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.patient .name {
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.patient .details {
+    font-size: 16px;
+}
+
+.view-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.view-btn:hover {
+    background-color: #0056b3;
+}
+
+.add-patient-btn {
+    background-color: #28a745;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.add-patient-btn:hover {
+    background-color: #218838;
+}
+
+/* Детали пациента */
+.patient-details {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-top: 20px;
+}
+
+.patient-details p {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.patient-details img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 12px;
+    margin-top: 10px;
+}
+
+/* Кнопка назад */
+.back-btn {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    margin-top: 20px;
+}
+
+.back-btn:hover {
+    background-color: #0056b3;
+}
+
+/* Подвал */
+.footer {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+}
+
+.footer button {
+    background-color: #163e4f;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    margin-right: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+
+.footer button:hover {
+    background-color: #005f74;
+}
+
+/* Медиазапросы для адаптации */
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    main {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .footer {
+        position: relative;
+        bottom: 0;
+        left: 0;
+    }
+}

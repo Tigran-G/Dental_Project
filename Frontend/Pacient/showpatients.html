@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Информация о пациенте</title>
+    <link rel="stylesheet" href="showpatients.css">
+</head>
+<body>
+    <!-- Боковое меню -->
+    <nav class="sidebar">
+        <div class="photo_patient">
+            <img src="/home/tigran/Desktop/b39c4c17aac341a6ab323077c2fa0290.jpg" 
+                alt="Фото пациента" 
+                id="patient-photo" />
+                <input type="file" id="photo-upload" accept="image/*" style="display: none;" />
+                <button id="upload-button" class="v-button">V</button>        
+        </div>
+        <h2></h2>
+        <ul>
+            <li><button onclick="showSection('personal-info')">Личные данные</button></li>
+            <li><button onclick="showSection('procedures')">Процедуры</button></li>
+            <li><button onclick="showSection('finances')">Финансы</button></li>
+            <li><button onclick="navigateToCourse()">Создать курс</button></li>
+
+        </ul>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="container">
+        <header>
+            <h1>Информация о пациенте</h1>
+        </header>
+
+        <!-- Личные данные -->
+        <section id="personal-info" class="section">
+            <h2>Личные данные</h2>
+            <p><strong>Имя:</strong> <span id="FirstName"></span></p>
+            <p><strong>Фамилия:</strong> <span id="LastName"></span></p>
+            <p><strong>Отчество:</strong> <span id="MiddleName"></span></p>
+            <p><strong>Дата рождения:</strong> <span id="DateOfBirth"></span></p>
+            <p><strong>Адрес проживания:</strong> <span id="Address"></span></p>
+            <p><strong>Телефон:</strong> <span id="Phone"></span></p>
+            <p><strong>Электронная почта:</strong> <span id="Email"></span></p>
+            <p><strong>Профессия:</strong> <span id="Occupation"></span></p>
+            <p><strong>Согласие на обработку данных :</strong> <span id="ConsentToDataProcessing"></span></p>
+            <p><strong>Согласие на получение SMS:</strong> <span id="ConsentToSMS"></span></p>
+            <p><strong>Дата заполнения:</strong> <span id="FillDate"></span></p>
+        </section>
+        
+
+        <!-- Процедуры -->
+        <section id="procedures" class="section hidden">
+                <h2>Процедуры</h2>
+                <table class="procedures-table">
+                    <thead>
+                        <tr>
+                            <th>Дата</th>
+                            <th>Процедура</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>01.01.2021</td>
+                            <td>Рутинный осмотр</td>
+                        </tr>
+                        <tr>
+                            <td>12.01.2020</td>
+                            <td>Удаление зуба мудрости</td>
+                        </tr>
+                    </tbody>
+                </table>
+        </section>
+        
+
+        <!-- Финансы -->
+        <section id="finances" class="section hidden">
+            <h2>Финансы</h2>
+            <p><strong>Сумма оплаченных процедур:</strong> 30 000 руб.</p>
+            <p><strong>Остаток к оплате:</strong> 10 000 руб.</p>
+            <h3>История платежей</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Процедура</th>
+                        <th>Сумма</th>
+                        <th>Метод оплаты</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01.01.2023</td>
+                        <td>Чистка зубов</td>
+                        <td>5 000 руб.</td>
+                        <td>Карта</td>
+                    </tr>
+                    <tr>
+                        <td>15.02.2023</td>
+                        <td>Установка пломбы</td>
+                        <td>10 000 руб.</td>
+                        <td>Наличные</td>
+                    </tr>
+                    <tr>
+                        <td>10.03.2023</td>
+                        <td>Удаление зуба мудрости</td>
+                        <td>15 000 руб.</td>
+                        <td>Страховка</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Планируемые расходы</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Процедура</th>
+                        <th>Стоимость</th>
+                        <th>Дата</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Протезирование</td>
+                        <td>10 000 руб.</td>
+                        <td>01.05.2023</td>
+                    </tr>
+                    <tr>
+                        <td>Рентген</td>
+                        <td>5 000 руб.</td>
+                        <td>15.05.2023</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+        
+    </div>
+
+    <!-- Подключение JavaScript -->
+    <script src="ShowPatients.js"></script>
+</body>
+</html>

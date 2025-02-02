@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Schedule</title>
+  <link rel="stylesheet" href="schedule.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="../Pacient/patients.html">Пациенты</a></li>
+                <li><a href="../schedule/schedule.html" class="active">Расписание</a></li>
+                <li><a href="../finance/finance.html">Финансы</a></li>
+                <li><a href="../warehouse/warehouse.html">Склад</a></li>
+                <li><a href="../documents/documents.html">Документы</a></li>
+                <li><a href="../settings/settings.html">Настройки</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+    <div class="content">
+        <!-- Statistics Panel -->
+        <div class="statistics">
+            <h2>Weekly Statistics</h2>
+            <p><strong>Total Patients:</strong> <span id="total-patients">3</span></p>
+            <p><strong>Total Procedures:</strong> <span id="total-procedures">5</span></p>
+            <p><strong>Cancelled Appointments:</strong> <span id="cancelled-appointments">1</span></p>
+            <p><strong>Procedures Completed:</strong> <span id="completed-procedures">60%</span></p>
+        </div>
+
+        <header>
+            <h1>Dr. Marley's Schedule</h1>
+            <p>Jan 1 - Jan 7</p>
+        </header>
+
+            <!-- Notification Block -->
+        <div class="notification">
+            <p id="notification-message">Loading upcoming appointment...</p>
+        </div>
+
+        <div class="box">
+            <h2>Процедуры</h2>
+            <select id="proceduresSelect">
+                <!-- Опции будут загружаться динамически -->
+            </select>
+            <!-- <input type="text" id="newProcedure" placeholder="Новая процедура">
+            <button onclick="addProcedure()">Добавить</button> -->
+        </div>
+
+      
+        
+
+            <!-- Кнопка для открытия модального окна добавления записи на прием -->
+        <button id="quick-appointment" onclick="openAppointmentModal()">Добавить запись на прием</button>
+
+        <!-- Модальное окно для добавления записи на прием -->
+        <div id="addAppointmentModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="closeAppointmentModal()">&times;</span>
+                <h2>Добавить запись на прием</h2>
+                
+                <!-- Форма назначения записи -->
+        <div class="appointment-form">
+            <h2>Назначить прием</h2>
+            <label for="doctorSelect">Выберите врача:</label>
+            <select id="doctorSelect"></select>
+
+            <label for="patientSelect">Выберите пациента:</label>
+            <div>
+                <input type="text" id="firstName" placeholder="Имя">
+                <input type="text" id="lastName" placeholder="Фамилия">
+                <input type="text" id="middleName" placeholder="Отчество">
+                <input type="text" id="phone" placeholder="Телефон">
+                <button onclick="searchPatient()">Поиск</button>
+              </div>
+            <select id="patientSelect"></select>
+
+            <label for="procedureSelect">Выберите процедуру:</label>
+            <select id="procedureSelect"></select>
+
+            <label for="procedurePrice">Цена:</label>
+            <input type="number" id="procedurePrice">
+            
+            <!-- <label for="procedureSelectButton">Выберите процедуру:</label>
+            <button id="procedureSelectButton" onclick="toggleProcedureList()">Выбрать процедуру</button>
+            
+            <div id="procedureList" style="display: none;">
+                <ul id="procedureListItems"></ul>
+            </div>
+            
+            <label for="procedureName">Название процедуры:</label>
+            <input type="text" id="procedureName" readonly>
+            
+            <label for="procedurePrice">Цена (можно изменить):</label>
+            <input type="number" id="procedurePrice" step="1000"> -->
+            
+
+
+            <label for="procedureDuration">Продолжительность (мин):</label>
+            <input type="number" id="procedureDuration" >
+
+            <label for="appointmentDate">Дата и время:</label>
+            <input type="datetime-local" id="appointmentDate">
+
+            <button id="saveAppointmentBtn">Сохранить запись</button>
+        </div>
+            </div>
+        </div>
+
+        <div class="view-selector">
+            <button id="weekButton">Week</button>
+            <button id="monthButton">Month</button>
+        </div>
+        
+        <!-- Вертикальный календарь -->
+<aside class="right-sidebar">
+    <div class="calendar">
+        <header class="calendar-header">
+          <h3 id="calendar-title">Week of Jan 1</h3>
+          <div class="calendar-controls">
+            <button id="prev-period">&lt;</button>
+            <button id="next-period">&gt;</button>
+          </div>
+        </header>
+        <div id="calendar-content" class="calendar-content">
+          <!-- Дни будут заполняться динамически -->
+        </div>
+      </div>
+    </div>
+
+    
+</aside>
+        
+
+       
+
+
+
+
+        <!-- Table with Schedule -->
+        <!-- Table with Schedule -->
+<table id="appointments-table">
+    <thead>
+        <tr>
+            <th>Time</th>
+            <th>Patient</th>
+            <th>Procedure</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <!-- Данные загружаются динамически -->
+    </tbody>
+</table>
+
+    </div>
+    </main>
+  <script src="schedule.js"></script>
+</body>
+</html>

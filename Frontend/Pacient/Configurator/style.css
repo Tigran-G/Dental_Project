@@ -1,0 +1,68 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center; /* Выравниваем текст по центру */
+  margin: 20px;
+  display: flex;
+  flex-direction: column; /* Ставим в колонку */
+  justify-content: center; /* Выравниваем содержимое по горизонтали */
+  align-items: center; /* Выравниваем содержимое по вертикали */
+  height: 100vh; /* Высота всего экрана */
+}
+
+.jaw {
+  display: flex;
+  background-color: rgb(255, 255, 255);
+  justify-content: center; /* Центруем горизонтально */
+  align-items: center; /* Центруем вертикально */
+  margin-bottom: 110px; /* Отступ между челюстями */
+  flex-direction: row; /* Располагаем зубы в линию */
+
+}
+
+#upper-jaw {
+  background-image: url('background.png'); /* Фон для верхней челюсти */
+}
+
+#lower-jaw {
+  background-image: url('lower_backgorund.png'); /* Фон для нижней челюсти */
+}
+
+
+.tooth {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  margin: 5px;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.tooth img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.tooth:hover {
+  background-color: #bdbdbd;
+}
+
+.hidden {
+  display: none;
+}
+
+#tooth-editor {
+  margin-top: 20px;
+  padding: 15px; /* Увеличены отступы */
+  border: 1px solid #ccc;
+  background-color: #f9f9f9;
+  display: none;
+    text-align: left;
+  position: absolute; /* Позиционирование окна по центру экрана */
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* Центрирование окна */
+  z-index: 1000; /* Чтобы окно было поверх других элементов */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Добавлена тень для выделения окна */
+} 

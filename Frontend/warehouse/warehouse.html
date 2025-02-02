@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Склад</title>
+    <link rel="stylesheet" href="warehouse.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="../Pacient/patients.html">Пациенты</a></li>
+                <li><a href="../schedule/schedule.html">Расписание</a></li>
+                <li><a href="../finance/finance.html">Финансы</a></li>
+                <li><a href="../warehouse/warehouse.html" class="active">Склад</a></li>
+                <li><a href="../documents/documents.html">Документы</a></li>
+                <li><a href="../settings/settings.html">Настройки</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Управление складом</h1>
+            <p>Мониторинг и управление материалами клиники</p>
+        </header>
+
+        <!-- Общая информация -->
+        <section class="statistics">
+            <h2>Общая информация</h2>
+            <p><strong>Общее количество наименований:</strong> <span id="total-items">0</span></p>
+            <p><strong>Остаток критических запасов:</strong> <span id="low-stock-items">0</span></p>
+        </section>
+
+        <!-- Таблица товаров -->
+        <section class="inventory">
+            <h2>Список материалов</h2>
+            <button id="add-item-button">Добавить материал</button>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Количество</th>
+                        <th>Минимальный остаток</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="inventory-table">
+                    <!-- Данные будут добавлены динамически -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Форма добавления -->
+        <section id="add-item-form" class="hidden">
+            <h2>Добавить материал</h2>
+            <label for="item-name">Название:</label>
+            <input type="text" id="item-name">
+            <label for="item-quantity">Количество:</label>
+            <input type="number" id="item-quantity">
+            <label for="item-minimum">Минимальный остаток:</label>
+            <input type="number" id="item-minimum">
+            <button id="save-item">Сохранить</button>
+            <button id="cancel-add-item">Отмена</button>
+        </section>
+    </main>
+
+    <script src="warehouse.js"></script>
+</body>
+</html>

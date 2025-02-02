@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Курс лечения</title>
+    <link rel="stylesheet" href="Course.css">
+</head>
+<body>
+    <!-- Левый столбик -->
+    <aside class="sidebar">
+        <h3>Курс лечения</h3>
+        <button class="sidebar-btn" onclick="goBackToMainMenu()">Назад в главное меню</button>
+        <button class="sidebar-btn" onclick="goBack()">Назад</button>
+        <button class="sidebar-btn" onclick="showSection('Rengen')">Рентген</button>
+        <button class="sidebar-btn" onclick="showSection('Time')" id="show-calendar">Время</button>
+    </aside>
+    <!-- Правая часть -->
+    <div class="content">
+        <iframe id="top-frame" class="top-frame" src="./Configurator/index.html"></iframe>
+        <iframe id="bottom-frame" class="bottom-frame" src="../Procedurs/procedures.html"></iframe>
+    </div>
+
+    <div class="sections-container">
+        <!-- Секция Рентген -->
+        <section id="Rengen" class="section hidden">
+            <h2>Рентген</h2>
+            <button onclick="navigateToCourse()">Создать курс</button>
+            <button onclick="goBackToMainMenu()">Назад в главное меню</button>
+            <table class="Rengen-table">
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Процедура</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>01.01.2021</td>
+                        <td>Рутинный осмотр</td>
+                    </tr>
+                    <tr>
+                        <td>12.01.2020</td>
+                        <td>Удаление зуба мудрости</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Секция Время -->
+        <section id="Time" class="section hidden">
+            <div id="overlay"></div>
+            <div class="section-container">
+                <div id="calendar-container" class="hidden">
+                  <div id="calendar">
+                    <div class="calendar-header">
+                      <button id="prev-month">←</button>
+                      <span id="month-year"></span>
+                      <button id="next-month">→</button>
+                    </div>
+                    <div class="calendar-days">
+                      <div>MON</div><div>TUE</div><div>WED</div><div>THU</div>
+                      <div>FRI</div><div>SAT</div><div>SUN</div>
+                    </div>
+                    <div id="calendar-dates"></div>
+                  </div>
+                </div>
+              
+                <div id="time-container" class="hidden">
+                  <h2>Meeting duration</h2>
+                  <select id="duration">
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60" selected>1 hour</option>
+                  </select>
+              
+                  <h3 id="selected-date"></h3>
+                  <div id="time-slots"></div>
+                  <button id="back-to-calendar">Back</button>
+                </div>
+              
+                
+              
+            </div>
+        
+        </section>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dental Chart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="dental-configurator-container">
+  <h1>Dental Chart</h1>
+  <!-- Контейнер для верхней челюсти -->
+  <div id="upper-jaw" class="jaw"></div>
+  
+  <!-- Контейнер для нижней челюсти -->
+  <div id="lower-jaw" class="jaw"></div>
+
+  <!-- Редактор зуба -->
+  <div id="tooth-editor" class="hidden">
+    <h3>Редактировать зуб</h3>
+    <p>Номер зуба: <span id="tooth-number"></span></p>
+    <label for="tooth-status">Статус:</label>
+    <select id="tooth-status">
+      <option value="healthy">Здоровый</option>
+      <option value="crown">Корона</option>
+      <option value="implant">Имплант</option>
+      <option value="missing">Отсутствует</option>
+    </select>
+    <br>
+    <label for="tooth-notes">Заметки:</label>
+    <textarea id="tooth-notes"></textarea>
+    <br>
+    <button onclick="saveTooth()">Сохранить</button>
+    <button onclick="closeEditor()">Закрыть</button>
+  </div>
+  
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>

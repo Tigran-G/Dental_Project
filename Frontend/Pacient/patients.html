@@ -1,0 +1,46 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пациенты</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="patients.html" class="active">Пациенты</a></li>
+                <li><a href="../schedule/schedule.html">Расписание</a></li>
+                <li><a href="../finance/finance.html">Финансы</a></li>
+                <li><a href="../warehouse/warehouse.html">Склад</a></li>
+                <li><a href="../documents/documents.html">Документы</a></li>
+                <li><a href="../settings/settings.html">Настройки</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Пациенты</h1>
+            <input type="text" placeholder="Поиск пациента" class="search-bar">
+        </header>
+
+        <section class="patients-list" id="patients-list">
+            <p>Загрузка данных...</p> <!-- Пока нет данных -->
+        </section>
+
+        <!-- Кнопка для добавления нового пациента -->
+        <a href="./details.html" class="add-patient-btn">Добавить нового пациента</a>       
+
+        <footer class="footer">
+            <button class="settings-btn">Настройки</button>
+            <button class="logout-btn">Выход</button>
+        </footer>
+    </main>
+
+    <script src="patients.js"></script> <!-- Подключаем JS -->
+</body>
+</html>

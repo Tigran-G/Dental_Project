@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки</title>
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="../Pacient/patients.html">Пациенты</a></li>
+                <li><a href="../schedule/schedule.html">Расписание</a></li>
+                <li><a href="../finance/finance.html">Финансы</a></li>
+                <li><a href="../warehouse/warehouse.html">Склад</a></li>
+                <li><a href="../documents/documents.html">Документы</a></li>
+                <li><a href="../settings/settings.html" class="active">Настройки</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Настройки системы</h1>
+            <p>Измените настройки клиники и системы</p>
+        </header>
+
+        <!-- Личные настройки -->
+        <section class="user-settings">
+            <h2>Личные настройки</h2>
+            <label for="username">Имя пользователя:</label>
+            <input type="text" id="username" placeholder="Введите имя">
+            <label for="password">Пароль:</label>
+            <input type="password" id="password" placeholder="Введите пароль">
+            <button id="save-user-settings">Сохранить</button>
+        </section>
+
+        <!-- Настройки клиники -->
+        <section class="clinic-settings">
+            <h2>Настройки клиники</h2>
+            <label for="clinic-name">Название клиники:</label>
+            <input type="text" id="clinic-name" placeholder="Введите название">
+            <label for="clinic-address">Адрес клиники:</label>
+            <input type="text" id="clinic-address" placeholder="Введите адрес">
+            <button id="save-clinic-settings">Сохранить</button>
+        </section>
+
+        <!-- Добавить пользователя -->
+        <section class="add-user">
+            <h2>Добавить пользователя</h2>
+            <label for="user-name">Имя пользователя:</label>
+            <input type="text" id="user-name" placeholder="Введите Имя">
+        
+            <label for="user-address">Адрес пользователя:</label>
+            <input type="text" id="user-address" placeholder="Введите Адрес">
+        
+            <label for="user-phone">Телефон пользователя:</label>
+            <input type="text" id="user-phone" placeholder="Введите Телефон пользователя">
+        
+            <label for="user-role">Роль пользователя:</label>
+            <select id="user-role">
+                <option value="admin">Admin</option>
+                <option value="doctor">Doctor</option>
+                <option value="boss">Boss</option>
+            </select>
+        
+            <!-- Поле для специализации, которое будет добавляться динамически -->
+            <div id="specialization-container"></div>
+        
+            <label for="login">Логин:</label>
+            <input type="text" id="login" placeholder="Введите Логин">
+        
+            <label for="password">Пароль:</label>
+            <input type="text" id="password" placeholder="Введите Пароль">
+        
+            <button id="add-user-button">Сохранить</button>
+        </section>
+        
+
+        <!-- Системные настройки -->
+        <section class="system-settings">
+            <h2>Системные настройки</h2>
+            <label for="theme">Тема:</label>
+            <select id="theme">
+                <option value="light">Светлая</option>
+                <option value="dark">Темная</option>
+            </select>
+            <label for="language">Язык:</label>
+            <select id="language">
+                <option value="ru">Русский</option>
+                <option value="en">English</option>
+            </select>
+            <button id="save-system-settings">Сохранить</button>
+        </section>
+    </main>
+
+    <script src="settings.js"></script>
+</body>
+</html>

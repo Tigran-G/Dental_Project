@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Обзор клиники</title>
+    <link rel="stylesheet" href="menu.css">
+    <!-- Removed FullCalendar CSS -->
+</head>
+
+<body>
+    <!-- Сайдбар -->
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Главная</a></li>
+                <li><a href="./Pacient/patients.html">Пациенты</a></li>
+                <li><a href="./schedule/schedule.html">Расписание</a></li>
+                <li><a href="./finance/finance.html">Финансы</a></li>
+                <li><a href="./warehouse/warehouse.html">Склад</a></li>
+                <li><a href="./documents/documents.html">Документы</a></li>
+                <li><a href="./settings/settings.html">Настройки</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Основной контент -->
+    <main>
+        <header>
+            <div id="clinic-name" class="app-name"></div>
+            <div class="doctor-name">
+                <span>Dr. White</span>
+                <img src="/home/tigran/Pictures/Doctor.png" alt="Doctor Photo" class="doctor-photo">
+            </div>
+        </header>
+        
+
+        <!-- Карточки общей информации -->
+        <section class="overview">
+            <div class="card">
+                    <span class="emoji">👥</span>
+                    <h3>Количество пациентов<h3>
+                    <p>45</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <span class="emoji">📝</span>
+                <h3>Предстоящие записи</h3>
+                <p>12</p>
+            </div>
+            <div class="card">
+                <span class="emoji">🏦</span>
+                <h3>Доход за месяц</h3>
+                <p>$15,000</p>
+            </div>
+            <div class="card">
+                <span class="emoji">📦</span>
+                <h3>Запасы материалов</h3>
+                <p>Низкие запасы</p>
+            </div>
+            <div class="schedule">
+                <h3>Расписание стоматолога на сегодня</h3>
+                <table id="scheduleTable">
+                    <thead>
+                        <tr>
+                            <th>Время</th>
+                            <th>Пациент</th>
+                            <th>Запись</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scheduleBody">
+                        <!-- Данные будут добавлены через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Раздел с графиками -->
+        <section class="charts">
+            <div class="chart">
+                <h3>Динамика доходов</h3>
+            </div>
+            <div class="chart">
+                <h3>Загруженность расписания</h3>
+            </div>
+        </section>
+
+        <!-- Подвал -->
+        <footer class="footer">
+            <button class="settings-btn">Настройки</button>
+            <button class="logout-btn">Выход</button>
+        </footer>
+    </main>
+
+    <!-- Правый столбец с календарем и уведомлениями -->
+    <aside class="right-column">
+        <section class="dashboard-top">
+            <!-- Календарь -->
+            <div class="calendar">
+                <div class="calendar-header">
+                    <button id="prevMonth">&lt;</button>
+                    <div>
+                        <div class="date" id="currentDay"></div>
+                        <div class="month" id="monthYear"></div>
+                    </div>
+                    <button id="nextMonth">&gt;</button>
+                </div>
+                <div class="days" id="calendarDays"></div>
+            </div>
+
+            <!-- Уведомления (пример) -->
+            <div class="notifications">
+                <h3>Уведомления</h3>
+                <ul>
+                    <li>Запись на прием с пациентом: 2024-12-05</li>
+                    <li>Консультация: 2024-12-10</li>
+                    <li>Запись на процедуру: 2024-12-15</li>
+                </ul>
+            </div>
+        </section>
+    </aside>
+
+    <!-- Подключение библиотек и скриптов -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Removed FullCalendar JS -->
+    <script src="script.js"></script> <!-- Your custom script for calendar -->
+</body>
+
+</html>

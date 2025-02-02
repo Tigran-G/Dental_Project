@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Финансы</title>
+    <link rel="stylesheet" href="finance.css">
+</head>
+<body>
+    <aside class="sidebar">
+        <nav>
+            <ul>
+                <li><a href="../index.html">Главная</a></li>
+                <li><a href="../Pacient/patients.html">Пациенты</a></li>
+                <li><a href="../schedule/schedule.html">Расписание</a></li>
+                <li><a href="../finance/finance.html" class="active">Финансы</a></li>
+                <li><a href="../warehouse/warehouse.html">Склад</a></li>
+                <li><a href="../documents/documents.html">Документы</a></li>
+                <li><a href="../settings/settings.html">Настройки</a></li>
+            </ul>
+        </nav>
+    </aside>
+
+    <main>
+        <header>
+            <h1>Финансовый отчёт</h1>
+            <p>Актуальная статистика и история операций</p>
+        </header>
+
+        <!-- Общая статистика -->
+        <section class="statistics">
+            <h2>Общая статистика</h2>
+            <div class="stat-block">
+                <p><strong>Общая выручка:</strong> <span id="total-revenue">0 руб.</span></p>
+                <p><strong>Чистая прибыль:</strong> <span id="net-profit">0 руб.</span></p>
+                <p><strong>Ожидаемые платежи:</strong> <span id="pending-payments">0 руб.</span></p>
+                <p><strong>Общие расходы:</strong> <span id="total-expenses">0 руб.</span></p>
+            </div>
+        </section>
+
+        <!-- История транзакций -->
+        <section class="transactions">
+            <h2>История транзакций</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Дата</th>
+                        <th>Пациент</th>
+                        <th>Процедура</th>
+                        <th>Стоимость</th>
+                        <th>Статус оплаты</th>
+                        <th>Способ оплаты</th>
+                    </tr>
+                </thead>
+                <tbody id="transaction-table">
+                    <!-- Данные будут добавлены динамически -->
+                </tbody>
+            </table>
+        </section>
+
+        <!-- График расходов -->
+        <section class="charts">
+            <h2>Анализ доходов и расходов</h2>
+            <canvas id="finance-chart"></canvas>
+        </section>
+    </main>
+    <script src="finance.js"></script>
+</body>
+</html>
