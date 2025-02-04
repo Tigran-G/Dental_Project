@@ -59,82 +59,56 @@ nlohmann::json DB_Appointments::AddAppointments_visit(const nlohmann::json& json
 }
 
 
-bool DB_Appointments::AddAppointments(const nlohmann::json& json) {
+
+
+nlohmann::json DB_Appointments::AddAppointments(const nlohmann::json& json) {
         std::cout << "AddAppointments in DB_Appointments called \n";
 
-    try {
-        int doctor_id = json.at("doctor_id").get<int>();
-        int patient_id = json.at("patient_id").get<int>();
-        std::string start_date = json.at("start_date").get<std::string>();
-        std::string time = json.at("time").get<std::string>();
-        std::string status = json.value("status", "Запланирован");
-        std::string notes = json.value("notes", ""); // Поле для заметок
-
-        bool has_procedure = json.contains("procedure_id") && !json["procedure_id"].is_null();
-        int procedure_id = has_procedure ? json.at("procedure_id").get<int>() : -1;
-
-        Uptr<sql::PreparedStatement> pstmt;
-
-        if (has_procedure) {
-            // Проверяем, есть ли процедура в курсе лечения пациента
-            pstmt.reset(connection->prepareStatement(R"(
-                SELECT COUNT(*) AS count 
-                FROM Treatment_Courses 
-                WHERE patient_id = ? AND procedure_id = ?
-            )"));
-            pstmt->setInt(1, patient_id);
-            pstmt->setInt(2, procedure_id);
-            Uptr<sql::ResultSet> res(pstmt->executeQuery());
-            res->next();
-
-            if (res->getInt("count") == 0) {
-                std::cerr << "Error: Procedure not found in the patient's course!\n";
-                return false;
-            }
+        std::cout << json.dump(4);
+        nlohmann::json answerJson;
+        if (json.empty()) 
+        {
+            throw std::invalid_argument("Missing AddAppointments request."); 
         }
 
-        // Добавляем прием в таблицу Appointments
-        pstmt.reset(connection->prepareStatement(R"(
-            INSERT INTO Appointments (doctor_id, patient_id, start_date, time, status, notes) 
-            VALUES (?, ?, ?, ?, ?, ?)
-        )"));
-        pstmt->setInt(1, doctor_id);
-        pstmt->setInt(2, patient_id);
-        pstmt->setString(3, start_date);
-        pstmt->setString(4, time);
-        pstmt->setString(5, status);
-        pstmt->setString(6, notes);
-        pstmt->executeUpdate();
+        int doctor_id = json["doctor_id"];
+        int patient_id = json["patient_id"];
+        std::string start_date = json["start_date"];
+        std::string time = json["time"];
+        std::string status = json["status"];
+        std::string notes = json["notes"];
 
-        // Получаем ID созданного приема
-        Uptr<sql::PreparedStatement> pstmt_get_id(connection->prepareStatement(R"(
-            SELECT LAST_INSERT_ID() AS appointment_id
-        )"));
-        Uptr<sql::ResultSet> res_id(pstmt_get_id->executeQuery());
-        res_id->next();
-        int appointment_id = res_id->getInt("appointment_id");
 
-        if (has_procedure) {
-            // Связываем процедуру с приемом в таблице Procedures_Appointments
-            Uptr<sql::PreparedStatement> pstmt_proc(connection->prepareStatement(R"(
-                INSERT INTO Procedures_Appointments (appointment_id, procedures_id) 
-                VALUES (?, ?)
+        try {
+            //AddAppointments 
+            Uptr<sql::PreparedStatement> pstmt(connection->prepareStatement(R"(
+                INSERT INTO Appointments (patient_id, doctor_id, start_date, time, status, notes) 
+                VALUES (?, ?, ?, ?, ?, ?)            
             )"));
-            pstmt_proc->setInt(1, appointment_id);
-            pstmt_proc->setInt(2, procedure_id);
-            pstmt_proc->executeUpdate();
+
+            pstmt->setInt(1, doctor_id);
+            pstmt->setInt(2, patient_id); 
+            pstmt->setString(3, start_date);
+            pstmt->setString(4, time);
+            pstmt->setString(5, status);
+            pstmt->setString(6, notes);
+
+            // Выполнение запроса
+            std::unique_ptr<sql::Statement> stmt(connection->createStatement());
+                std::unique_ptr<sql::ResultSet> res(stmt->executeQuery("SELECT LAST_INSERT_ID();"));
+
+                int appointment_id = -1;
+                if (res->next()) {
+                    appointment_id = res->getInt(1);
+                }
+            std::cout << answerJson.dump(4);
+          
+            
+            return {{"success", true}, {"message", "Course added successfully"}, {"appointment_id", appointment_id}};
+        } catch (const sql::SQLException& e) {
+            return {{"error", "Database error: " + std::string(e.what())}};
         }
 
-        std::cout << "Appointment added successfully!\n";
-        return true;
-
-    } catch (sql::SQLException& e) {
-        std::cerr << "SQL Error in AddAppointments: " << e.what() << std::endl;
-        return false;
-    } catch (nlohmann::json::exception& e) {
-        std::cerr << "JSON Error in AddAppointments: " << e.what() << std::endl;
-        return false;
-    }
 }
 
 

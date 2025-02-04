@@ -31,6 +31,7 @@ set(SOURCES
     ./Evants/Evants_CPP/patients.cpp
     ./Evants/Evants_CPP/appointments.cpp
     ./Evants/Evants_CPP/procedures.cpp
+    ./Evants/Evants_CPP/course.cpp
 )
 
 add_executable(MyExecutable ${SOURCES})

@@ -31,6 +31,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/MyExecutable.dir/DataBase/dataBase.cpp.o.d"
   "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/appointments.cpp.o"
   "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/appointments.cpp.o.d"
+  "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/course.cpp.o"
+  "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/course.cpp.o.d"
   "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/doctor.cpp.o"
   "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/doctor.cpp.o.d"
   "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/document.cpp.o"

@@ -1766,4 +1766,5 @@ CMakeFiles/MyExecutable.dir/API/helperFunctions.cpp.o: \
  /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/patients.hpp \
  /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/appointments.hpp \
  /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/procedures.hpp \
- /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/doctor.hpp
+ /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/doctor.hpp \
+ /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/course.hpp

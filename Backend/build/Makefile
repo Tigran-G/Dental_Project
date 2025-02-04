@@ -513,6 +513,30 @@ Evants/Evants_CPP/appointments.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyExecutable.dir/build.make CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/appointments.cpp.s
 .PHONY : Evants/Evants_CPP/appointments.cpp.s
 
+Evants/Evants_CPP/course.o: Evants/Evants_CPP/course.cpp.o
+.PHONY : Evants/Evants_CPP/course.o
+
+# target to build an object file
+Evants/Evants_CPP/course.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyExecutable.dir/build.make CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/course.cpp.o
+.PHONY : Evants/Evants_CPP/course.cpp.o
+
+Evants/Evants_CPP/course.i: Evants/Evants_CPP/course.cpp.i
+.PHONY : Evants/Evants_CPP/course.i
+
+# target to preprocess a source file
+Evants/Evants_CPP/course.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyExecutable.dir/build.make CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/course.cpp.i
+.PHONY : Evants/Evants_CPP/course.cpp.i
+
+Evants/Evants_CPP/course.s: Evants/Evants_CPP/course.cpp.s
+.PHONY : Evants/Evants_CPP/course.s
+
+# target to generate assembly for a file
+Evants/Evants_CPP/course.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/MyExecutable.dir/build.make CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/course.cpp.s
+.PHONY : Evants/Evants_CPP/course.cpp.s
+
 Evants/Evants_CPP/doctor.o: Evants/Evants_CPP/doctor.cpp.o
 .PHONY : Evants/Evants_CPP/doctor.o
 
@@ -690,6 +714,9 @@ help:
 	@echo "... Evants/Evants_CPP/appointments.o"
 	@echo "... Evants/Evants_CPP/appointments.i"
 	@echo "... Evants/Evants_CPP/appointments.s"
+	@echo "... Evants/Evants_CPP/course.o"
+	@echo "... Evants/Evants_CPP/course.i"
+	@echo "... Evants/Evants_CPP/course.s"
 	@echo "... Evants/Evants_CPP/doctor.o"
 	@echo "... Evants/Evants_CPP/doctor.i"
 	@echo "... Evants/Evants_CPP/doctor.s"

@@ -24,6 +24,7 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/tigran/DENTIST/Backend/DataBase/DB_User.cpp" "CMakeFiles/MyExecutable.dir/DataBase/DB_User.cpp.o" "gcc" "CMakeFiles/MyExecutable.dir/DataBase/DB_User.cpp.o.d"
   "/home/tigran/DENTIST/Backend/DataBase/dataBase.cpp" "CMakeFiles/MyExecutable.dir/DataBase/dataBase.cpp.o" "gcc" "CMakeFiles/MyExecutable.dir/DataBase/dataBase.cpp.o.d"
   "/home/tigran/DENTIST/Backend/Evants/Evants_CPP/appointments.cpp" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/appointments.cpp.o" "gcc" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/appointments.cpp.o.d"
+  "/home/tigran/DENTIST/Backend/Evants/Evants_CPP/course.cpp" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/course.cpp.o" "gcc" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/course.cpp.o.d"
   "/home/tigran/DENTIST/Backend/Evants/Evants_CPP/doctor.cpp" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/doctor.cpp.o" "gcc" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/doctor.cpp.o.d"
   "/home/tigran/DENTIST/Backend/Evants/Evants_CPP/document.cpp" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/document.cpp.o" "gcc" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/document.cpp.o.d"
   "/home/tigran/DENTIST/Backend/Evants/Evants_CPP/patients.cpp" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/patients.cpp.o" "gcc" "CMakeFiles/MyExecutable.dir/Evants/Evants_CPP/patients.cpp.o.d"

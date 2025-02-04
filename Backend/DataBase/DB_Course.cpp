@@ -34,7 +34,15 @@ nlohmann::json DB_Course::AddCourse(const nlohmann::json& requestData) {
             pstmt->setString(6, notes);
             pstmt->executeUpdate();
 
-            return {{"success", true}, {"message", "Course added successfully"}};
+            std::unique_ptr<sql::Statement> stmt(connection->createStatement());
+                std::unique_ptr<sql::ResultSet> res(stmt->executeQuery("SELECT LAST_INSERT_ID();"));
+
+                int course_id = -1;
+                if (res->next()) {
+                    course_id = res->getInt(1);
+                }
+            
+            return {{"success", true}, {"message", "Course added successfully"}, {"course_id", course_id}};
         } catch (const sql::SQLException& e) {
             return {{"error", "Database error: " + std::string(e.what())}};
         }
@@ -66,6 +74,26 @@ nlohmann::json DB_Course::AssignProceduresToCourse(const nlohmann::json& request
         }
 }
 
+nlohmann::json DB_Course::Procedures_Appointments(int procedure_id, int appointment_id) {
+            std::cout << " Procedures_Appointments in DB_Course called \n";
+
+        try {
+
+            auto pstmt = connection->prepareStatement(R"(
+                INSERT INTO Procedures_Appointments (procedure_id, appointment_id) 
+                VALUES (?, ?)
+            )");
+
+                pstmt->setInt(1, procedure_id);
+                pstmt->setInt(2, appointment_id);
+                pstmt->executeUpdate();
+            
+
+            return {{"success", true}, {"message", "Procedures_Appointments"}};
+        } catch (const sql::SQLException& e) {
+            return {{"error", "Database error: " + std::string(e.what())}};
+        }
+}
 
 
 

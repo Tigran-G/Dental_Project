@@ -6,6 +6,7 @@
 #include "../Evants/Evants_HPP/appointments.hpp"
 #include "../Evants/Evants_HPP/procedures.hpp"
 #include "../Evants/Evants_HPP/doctor.hpp"
+#include "../Evants/Evants_HPP/course.hpp"
 
 #include <boost/beast/http/status.hpp>
 #include <nlohmann/json_fwd.hpp>

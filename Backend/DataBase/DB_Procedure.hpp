@@ -13,9 +13,12 @@ public:
     DB_Procedure(sql::Connection* );
     
 public:
-    nlohmann::json AddProcedure(const nlohmann::json& json);
+    nlohmann::json AddProcedure_type(const nlohmann::json& json);
     nlohmann::json GetProcedures_type(const nlohmann::json& json);
     nlohmann::json UpdateProcedureStatus(const nlohmann::json& json);
+
+    nlohmann::json AddProcedure(const nlohmann::json& json);
+
 
 private:
     sql::Connection* connection;

@@ -1767,4 +1767,5 @@ CMakeFiles/MyExecutable.dir/API/main.cpp.o: \
  /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/appointments.hpp \
  /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/procedures.hpp \
  /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/doctor.hpp \
+ /home/tigran/DENTIST/Backend/API/./../Evants/Evants_HPP/course.hpp \
  /usr/include/c++/12/thread /usr/include/c++/12/bits/this_thread_sleep.h

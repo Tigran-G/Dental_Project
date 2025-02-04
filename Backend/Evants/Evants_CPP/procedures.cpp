@@ -1,11 +1,11 @@
 #include "../Evants_HPP/procedures.hpp"
 
-void AddProcedure(const request &req, response &res, DataBase &db){
+void AddProcedure_type(const request &req, response &res, DataBase &db){
     std::cout << "AddProcedure in class called \n";
     nlohmann::json json = nlohmann::json::parse(req.body());
     nlohmann::json answerjson;
 
-    answerjson = db.AddProcedure(json);
+    answerjson = db.AddProcedure_type(json);
 
     if(!answerjson.empty()){
         res.result(boost::beast::http::status::ok);
@@ -37,6 +37,6 @@ void GetProcedures_type(const request &req, response &res, DataBase &db){
 
 
 void ProcedureEvantsInitalaizer(EvantSwitch& evantSwitch){
-    evantSwitch.addEvant("/add_procedure", AddProcedure);
+    evantSwitch.addEvant("/add_procedure_type", AddProcedure_type);
     evantSwitch.addEvant("/get_procedures_type", GetProcedures_type);
 }

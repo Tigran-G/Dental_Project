@@ -16,7 +16,7 @@ public:
 
       // DB_Appointments
     nlohmann::json  AddAppointments_visit(const nlohmann::json& json);
-    bool AddAppointments(const nlohmann::json& json);
+    nlohmann::json AddAppointments(const nlohmann::json& json);
     
     nlohmann::json Get_Today_Appointments(const nlohmann::json& json, int doctor_id);
     nlohmann::json GetAppointmentsForDoctor(const nlohmann::json& json);

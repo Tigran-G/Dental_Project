@@ -22,7 +22,7 @@ void AddAppointments(const request &req, response &res, DataBase &db){
     nlohmann::json json = nlohmann::json::parse(req.body());
     nlohmann::json answerjson;
 
-    if(db.AddAppointments_visit(json)){
+    if(db.AddAppointments(json)){
         answerjson["status"] = "success";
     }
 
