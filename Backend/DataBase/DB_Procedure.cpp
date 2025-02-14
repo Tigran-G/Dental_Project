@@ -29,7 +29,7 @@ nlohmann::json DB_Procedure::AddProcedure_type(const nlohmann::json& json){
         try {
             //Create_user 
             Uptr<sql::PreparedStatement> pstmt(connection->prepareStatement(R"(
-                INSERT INTO Procedures_Type (name, description, duration_minutes, price, category, created_at) 
+                INSERT INTO ProcedureTypes (name, description, duration_minutes, price, category, created_at) 
                 VALUES (?, ?, ?, ?, ?, ?)            
             )"));
 
@@ -61,36 +61,64 @@ nlohmann::json DB_Procedure::AddProcedure_type(const nlohmann::json& json){
 
 
 nlohmann::json DB_Procedure::GetProcedures_type(const nlohmann::json& json) {
-    std::cout << "GetProcedures_type in DB_Procedure  called \n";
+    std::cout << "GetProcedures_type in DB_Procedure called\n";
 
-    nlohmann::json Procedures = nlohmann::json::array(); // Создаем JSON-массив для всех пациентов
+    nlohmann::json Procedures = nlohmann::json::array();
+
+    // ✅ Проверяем соединение
+    if (!connection) {
+        std::cerr << "Ошибка: Подключение к БД отсутствует!" << std::endl;
+        return {{"error", "Database connection is null"}};
+    }
 
     try {
         Uptr<sql::PreparedStatement> pstmt(connection->prepareStatement(R"(
-            SELECT * FROM Procedures_Type
+            SELECT id, name, description, duration_minutes, price, category, created_at FROM ProcedureTypes
         )"));
 
+        if (!pstmt) {
+            std::cerr << "Ошибка: prepareStatement вернул nullptr!" << std::endl;
+            return {{"error", "Failed to prepare statement"}};
+        }
+
         Uptr<sql::ResultSet> res(pstmt->executeQuery());
-        while (res->next()) { // Итерируем по всем записям
+        if (!res) {
+            std::cerr << "Ошибка: executeQuery вернул nullptr!" << std::endl;
+            return {{"error", "Failed to execute query"}};
+        }
+
+        while (res->next()) {
             nlohmann::json Procedure;
             Procedure["id"] = res->getInt("id");
             Procedure["name"] = res->getString("name");
             Procedure["description"] = res->getString("description");
-            Procedure["duration_minutes"] = res->getString("duration_minutes");
-            Procedure["price"] = res->getString("price");
+            Procedure["duration_minutes"] = res->getInt("duration_minutes"); // ✅ убрали isNull()
+            
+            // ✅ Безопасно получаем price как строку и конвертируем
+            std::string priceStr = res->getString("price");
+            Procedure["price"] = priceStr.empty() ? 0.0 : std::stod(priceStr);
+
             Procedure["category"] = res->getString("category");
             Procedure["created_at"] = res->getString("created_at");
 
-            Procedures.push_back(Procedure); // Добавляем пациента в массив
+            Procedures.push_back(Procedure);
         }
 
         if (Procedures.empty()) {
-            return {{"message", "No Procedures found for this doctor."}};
+            return {{"message", "No procedures found."}};
         }
 
-    } catch (sql::SQLException& e) {
-        std::cerr << "SQL Error in Show_Today_Patient: " << e.what() << std::endl;
+    } catch (const sql::SQLException& e) {
+        std::cerr << "SQL Error: " << e.what()
+                  << " (SQLState: " << e.getSQLState() 
+                  << ", Error Code: " << e.getErrorCode() << ")" << std::endl;
         return {{"error", "Database error occurred."}};
+    } catch (const std::exception& e) {
+        std::cerr << "Ошибка: исключение std::exception: " << e.what() << std::endl;
+        return {{"error", "Unknown error occurred"}};
+    } catch (...) {
+        std::cerr << "Ошибка: Неизвестное исключение в GetProcedures_type" << std::endl;
+        return {{"error", "Unknown fatal error"}};
     }
 
     std::cout << "Procedure_type answer = " << Procedures.dump(4) << "\n";
@@ -98,68 +126,76 @@ nlohmann::json DB_Procedure::GetProcedures_type(const nlohmann::json& json) {
 }
 
 
-nlohmann::json DB_Procedure::AddProcedure(const nlohmann::json& json){
-        std::cout << "AddProcedure in DB_Procedure  called \n";
 
+nlohmann::json DB_Procedure::AddProcedure(const nlohmann::json& json) {
+    std::cout << "AddProcedure in DB_Procedure called\n";
+    std::cout << json.dump(4);
+    
+    nlohmann::json answerJson;
+    
+    if (json.empty()) {
+        throw std::invalid_argument("Missing AddProcedure request.");
+    }
 
-        std::cout << json.dump(4);
-        nlohmann::json answerJson;
+    // Check for required fields in the JSON and handle errors if any are missing
+    if (json.find("procedure_type_id") == json.end() || 
+        json.find("course_id") == json.end() ||
+        json.find("patient_id") == json.end() ||
+        json.find("current_price") == json.end() ||
+        json.find("start_date") == json.end() ||
+        json.find("notes") == json.end() ||
+        json.find("tooth_id") == json.end() ||
+        json.find("duration_minutes") == json.end()) {
+        throw std::invalid_argument("Missing required fields in AddProcedure request.");
+    }
 
-        if (json.empty()) 
-        {
-            throw std::invalid_argument("Missing AddProcedure request.");
+    int procedure_type_id = json["procedure_type_id"];
+    int course_id = json["course_id"];
+    int patient_id = json["patient_id"];
+    double current_price = json["current_price"]; // changed to double for DECIMAL type
+    std::string date = json["start_date"];
+    std::string status = "Назначено";  // Default status
+    std::string notes = json["notes"];
+    int tooth_id = json["tooth_id"];
+    int current_duration_minutes = json["duration_minutes"];
+
+    try {
+        // Prepared statement for inserting the procedure
+        Uptr<sql::PreparedStatement> pstmt(connection->prepareStatement(R"(
+            INSERT INTO Procedures (procedure_type_id, course_id, patient_id,
+                                  current_price, date, status, notes, tooth_id, current_duration_minutes) 
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)            
+        )"));
+
+        pstmt->setInt(1, procedure_type_id);
+        pstmt->setInt(2, course_id);
+        pstmt->setInt(3, patient_id);
+        pstmt->setDouble(4, current_price); // Use setDouble for DECIMAL type
+        pstmt->setString(5, date);
+        pstmt->setString(6, status);
+        pstmt->setString(7, notes);
+        pstmt->setInt(8, tooth_id);
+        pstmt->setInt(9, current_duration_minutes);
+
+        pstmt->executeUpdate(); // Execute the insert statement
+        
+        // Retrieve the last inserted procedure ID
+        std::unique_ptr<sql::Statement> stmt(connection->createStatement());
+        std::unique_ptr<sql::ResultSet> res(stmt->executeQuery("SELECT LAST_INSERT_ID();"));
+        
+        int procedure_id = -1;
+        if (res->next()) {
+            procedure_id = res->getInt(1);
         }
 
-        int procedure_type_id = json["procedure_type_id"];
-        int course_id = json["course_id"];
-        int patient_id = json["patient_id"];
-        int current_price = json["current_price"];
-        std::string date = json["date"];
-        std::string status = json["status"];
-        std::string notes = json["notes"];
-        int tooth_id = json["tooth_id"];
-        int current_duration_minutes = json["current_duration_minutes"];
+        // Return success response
+        return {{"success", true}, {"message", "Procedure added successfully"}, {"procedure_id", procedure_id}};
         
-       
-
-
-        try {
-            //Create_user 
-            Uptr<sql::PreparedStatement> pstmt(connection->prepareStatement(R"(
-                INSERT INTO `Procedures` (procedure_type_id, course_id, patient_id,
-                                          current_price, date, status, notes, tooth_id, current_duration_minutes) 
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)            
-            )"));
-
-            pstmt->setInt(1, procedure_type_id);
-            pstmt->setInt(2, course_id);
-            pstmt->setInt(3, patient_id);
-            pstmt->setInt(4, current_price);
-            pstmt->setString(5, date);
-            pstmt->setString(6, status);
-            pstmt->setString(7, notes);
-            pstmt->setInt(8, tooth_id);
-            pstmt->setInt(9, current_duration_minutes);
-
-
-           
-            
-            std::unique_ptr<sql::Statement> stmt(connection->createStatement());
-                            std::unique_ptr<sql::ResultSet> res(stmt->executeQuery("SELECT LAST_INSERT_ID();"));
-
-                            int procedure_id = -1;
-                            if (res->next()) {
-                                procedure_id = res->getInt(1);
-                            }
-
-
-            std::cout << answerJson.dump(4);
-            return {{"success", true}, {"message", "Course added successfully"}, {"procedure_id", procedure_id}};
-        } catch (const sql::SQLException& e) {
-            return {{"error", "Database error: " + std::string(e.what())}};
-        }
-        
+    } catch (const sql::SQLException& e) {
+        return {{"error", "Database error: " + std::string(e.what())}};
+    }
 }
+
 
 
 

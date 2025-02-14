@@ -1,307 +1,452 @@
-/* Переменные для цветовой схемы */
-:root {
-  --primary-color: #3498db;
-  --primary-hover: #2980b9;
-  --background-color: #ecf0f1;
-  --text-color: #2c3e50;
-  --secondary-text: #7f8c8d;
-  --sidebar-bg: #2c3e50;
-  --sidebar-text: #ecf0f1;
-  --box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-  --border-color: #bdc3c7;
-  --success-color: #2ecc71;
-  --warning-color: #e67e22;
-  --error-color: #e74c3c;
-}
-
-/* Общий стиль страницы */
-body {
-  font-family: Arial, sans-serif;
+/* Global Styles */
+* {
   margin: 0;
-  display: flex;
-  background-color: var(--background-color);
-  color: var(--text-color);
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
 }
 
+body {
+  display: flex;
+  background-color: #f4f4f4;
+  color: #333;
+}
 
-
+/* Sidebar */
 .sidebar {
-  width: 220px;
-  background-color: #c0c0c0;
-  padding: 20px;
-  position: fixed;
+  width: 250px;
+  background: #2c3e50;
+  padding-top: 20px;
   height: 100vh;
-  top: 0px;  /* Немного опускаем сайдбар, чтобы он не накладывался на заголовок */
-  z-index: 1000;
+  position: fixed;
 }
 
 .sidebar nav ul {
-  list-style-type: none;
+  list-style: none;
   padding: 0;
 }
 
 .sidebar nav ul li {
-  margin-bottom: 20px;
+  padding: 12px;
 }
 
 .sidebar nav ul li a {
-  color: #00325c;
+  color: white;
   text-decoration: none;
-  font-size: 20px;
+  display: block;
+  padding: 10px;
+  transition: 0.3s;
 }
 
+.sidebar nav ul li a:hover,
 .sidebar nav ul li a.active {
-  font-weight: bold;
-  color: #00325c;
+  background-color: #1abc9c;
+  border-radius: 5px;
 }
 
-
-/* Основной контент */
+/* Main Content */
 main {
+  margin-left: 270px;
+  padding: 20px;
   flex: 1;
-  padding: 20px;
-  margin-left: 250px;
-  margin-right: 320px; /* Отступ для правого столбика */
 }
 
-/* Правый Sidebar */
-.right-sidebar {
-  width: 300px;
-  background-color: var(--background-color);
-  height: 100vh;
-  padding: 20px;
-  position: fixed;
-  top: 0;
-  right: 0;
-  border-left: 1px solid var(--border-color);
-  box-shadow: var(--box-shadow);
-  overflow-y: auto;
-}
-
-.right-sidebar .widget {
-  background-color: white;
-  padding: 15px;
-  margin-bottom: 20px;
-  border-radius: 5px;
-  box-shadow: var(--box-shadow);
-}
-
-.right-sidebar .widget h3 {
-  margin-bottom: 10px;
-  font-size: 18px;
-}
-
-.right-sidebar .widget p {
-  margin: 5px 0;
-  color: var(--secondary-text);
-}
-
-/* Заголовки */
-header h1 {
-  font-size: 24px;
-  margin-bottom: 10px;
-}
-
-header p {
-  color: var(--secondary-text);
-}
-
-/* Панель статистики */
+/* Statistics Panel */
 .statistics {
-  background-color: white;
+  background: #ffffff;
   padding: 15px;
   border-radius: 5px;
-  box-shadow: var(--box-shadow);
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
   margin-bottom: 20px;
 }
 
-.statistics p {
-  margin: 10px 0;
+.statistics h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
 }
 
-/* Фильтры */
-.filters select {
+/* Notification Block */
+.notification {
+  background: #ffeb3b;
   padding: 10px;
-  margin-right: 10px;
   border-radius: 5px;
-  border: 1px solid var(--border-color);
+  margin-bottom: 15px;
 }
 
-/* Таблица */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  background-color: white;
-  border-radius: 5px;
-  box-shadow: var(--box-shadow);
-  margin-top: 20px;
-}
-
-table th,
-table td {
-  padding: 10px;
-  border: 1px solid var(--border-color);
-  text-align: left;
-}
-
-table th {
-  background-color: var(--primary-color);
-  color: white;
-}
-
-table .status.in-progress {
-  color: var(--warning-color);
-}
-
-table .status.completed {
-  color: var(--success-color);
-}
-
-table .status.cancelled {
-  color: var(--error-color);
-}
-
-.patient-photo {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-}
-
-/* Быстрая запись */
-#appointment-form {
-  background-color: white;
+/* Appointment Modal */
+.appointment-container {
+  display: none; /* Default hidden */
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
   padding: 20px;
-  border-radius: 5px;
-  box-shadow: var(--box-shadow);
-  margin-top: 20px;
+  box-shadow: 0px 0px 10px rgba(0,0,0,0.5);
+  z-index: 1000;
+  border-radius: 8px;
 }
 
-#quick-appointment {
-  margin-top: 10px;
-  padding: 10px 20px;
-  background-color: var(--primary-color);
+.appointment-container.hidden {
+  display: none;
+}
+
+.appointment-container h2 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.appointment-form .form-group {
+  margin-bottom: 10px;
+}
+
+.appointment-form label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.appointment-form input,
+.appointment-form select {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.appointment-form .form-actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 15px;
+}
+.hidden {
+  display: none;
+}
+
+.visible {
+  display: block;
+}
+
+.btn-confirm {
+  background: #28a745;
   color: white;
+  padding: 10px;
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  transition: background-color 0.3s;
 }
 
-#quick-appointment:hover {
-  background-color: var(--primary-hover);
+.btn-cancel {
+  background: #dc3545;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
 }
 
-.calendar-content {
+.btn-confirm:hover {
+  background: #218838;
+}
+
+.btn-cancel:hover {
+  background: #c82333;
+}
+
+/* View Selector (Week/Month Buttons) */
+.view-selector {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+.view-selector button {
+  background: #007bff;
+  color: white;
+  padding: 10px 15px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.view-selector button:hover {
+  background: #0056b3;
+}
+
+/* Selected Appointment Time */
+#selected-appointment-time {
+  text-align: center;
+  font-size: 16px;
+  margin-top: 10px;
+  color: #007bff;
+}
+
+#calendar-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #2e3a4e;
+  color: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 360px;  /* Увеличено для лучшего отображения */
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  max-height: 80%;  /* Ограничивает высоту, чтобы календари не выходили за пределы */
+  overflow-y: auto;  /* Добавляет прокрутку, если контента слишком много */
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+.sector-container {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* Убедитесь, что контейнер занимает всю высоту */
+  background-color: #e0e0e0; /* Для визуального контроля */
+  border: 1px solid blue;
+}
+#time-container {
+  position: fixed; /* Заменено с absolute на fixed */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: #2e3a4e;
+  color: white;
+  border-radius: 12px;
+  padding: 20px;
+  width: 360px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  max-height: 50%;
+  overflow-y: auto;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+
+#calendar-container:hover, #time-container:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4);
+}
+
+.calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 18px;
+  font-weight: bold;  /* Удебняем шрифт для заголовка */
+}
+
+#calendar-dates {
   display: grid;
-  grid-template-columns: repeat(7, 1fr); /* Сетка на 7 колонок */
-  gap: 5px;
+  grid-template-columns: repeat(7, 1fr);  /* Сделано сеточным отображением для дней недели */
+  gap: 8px;
+  padding: 10px 0;
 }
 
-.day {
-  width: 40px;
-  height: 40px;
+.calendar-days {
+  display: grid; /* Превращаем контейнер в grid */
+  grid-template-columns: repeat(7, 1fr); /* 7 столбцов, равномерная ширина */
+  gap: 8px; /* Отступы между колонками */
+  text-align: center; /* Выравнивание текста по центру */
+  color: white;
+  margin-bottom: 10px;
+  font-weight: bold; /* Для выделения дней недели */
+  font-size: 14px; /* Размер текста */
+}
+
+#calendar-dates div {
   display: flex;
   justify-content: center;
   align-items: center;
-  border-radius: 50%;
+  height: 40px;  /* Увеличен размер ячеек */
+  background-color: #3b4a61;
+  color: #fff;
+  border-radius: 8px;
   cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+#calendar-dates div:hover {
+  background-color: #4a5b75;
+  transform: scale(1.05);
+}
+
+#time-slots button {
+  display: block;
+  padding: 12px;
+  background-color: #3b4a61;
+  border: none;
+  border-radius: 8px;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#time-slots button:hover {
+  background-color: #4a5b75;
+  transform: scale(1.05);
+}
+/* Затемнение фона */
+#overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* Полупрозрачный черный фон */
+  z-index: 9; /* Располагаем под модальными окнами */
+  display: none; /* Скрываем по умолчанию */
+}
+
+/* Buttons */
+button {
+  background: #007bff;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0056b3;
+}
+
+/* Table */
+#appointments-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+#appointments-table th,
+#appointments-table td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+#appointments-table th {
+  background: #007bff;
+  color: white;
+}
+
+#appointments-table tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+/* Right Sidebar */
+.right-sidebar {
+  width: 300px; /* Adjusted width to fit calendar */
+  position: fixed;
+  right: 0;
+  top: 0;
+  background: #ecf0f1;
+  height: 100vh;
+  padding: 20px;
+  box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.1);
+  overflow-y: auto; /* Add scrolling if necessary */
+}
+
+.right_calendar {
+  padding: 10px;
+}
+
+.right_calendar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.right_calendar-controls button {
+  background: #2c3e50;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.right_calendar-controls button:hover {
+  background: #1abc9c;
+}
+
+.right_calendar-content {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr); /* 7 columns for days of the week */
+  grid-gap: 5px;
   font-size: 14px;
-  color: #333;
-  background: #f7f7f7;
 }
 
-.day.empty {
-  visibility: hidden; /* Пропускаем пустые ячейки */
+.day-cell {
+  background: #fff;
+  padding: 10px;
+  text-align: center;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
 }
 
-.day:hover {
-  background-color: #ddd;
+.day-cell:hover {
+  background: #f39c12;
+}
+
+.day-name {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.day-number {
+  font-size: 18px;
 }
 
 .today {
-  background-color: #d32f2f;
-  color: white;
-}
-.modal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: rgba(0, 0, 0, 0.5);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background-color: green !important;  /* Ensure the green color is applied */
+  color: white;  /* Optional: change text color for better contrast */
 }
 
-.modal-content {
-  background: white;
-  padding: 20px;
-  border-radius: 10px;
-  width: 300px;
-  text-align: center;
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .sidebar {
+      width: 200px;
+  }
+
+  main {
+      margin-left: 220px;
+  }
+
+  .right-sidebar {
+      width: 200px;
+  }
 }
 
-.modal-content label {
-  display: block;
-  margin-top: 10px;
-  font-size: 14px;
-}
-.modal {
-  display: none; /* Скрыто по умолчанию */
-  position: fixed;
-  z-index: 1;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: rgb(0,0,0);
-  background-color: rgba(0,0,0,0.4);
-  padding-top: 60px;
-}
+@media (max-width: 768px) {
+  body {
+      flex-direction: column;
+  }
 
-.modal-content {
-  background-color: #fefefe;
-  margin: 5% auto;
-  padding: 20px;
-  border: 1px solid #888;
-  width: 80%;
-}
+  .sidebar {
+      width: 100%;
+      height: auto;
+      position: relative;
+  }
 
-.close {
-  color: #aaa;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-}
+  main {
+      margin-left: 0;
+      padding: 15px;
+  }
 
-.close:hover,
-.close:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
-}
-.day.selected {
-  background-color: red;
-  color: white;
-  font-weight: bold;
-  border-radius: 5px;
-}
+  .right-sidebar {
+      display: none;
+  }
 
-.day.in-range {
-  background-color: pink;
-  color: black;
-  border-radius: 5px;
-}
-
-.day.today {
-  background-color: lightgreen;
-}
-
-.day.empty {
-  visibility: hidden;
-}
-.placeholder-gray::placeholder {
-  color: lightgray;
+  .appointment-container {
+      width: 90%;
+  }
 }

@@ -19,6 +19,7 @@ public:
     nlohmann::json  AssignProceduresToCourse(const nlohmann::json& json);
     nlohmann::json  GetCourseDetails(const nlohmann::json& json);
     nlohmann::json  Procedures_Appointments(int procedure_id, int appointment_id);
+    nlohmann::json  GetActiveCoursePatient(int patient_id);
 
 
 private:

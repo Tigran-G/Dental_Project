@@ -1,3 +1,4 @@
+
 document.getElementById("login-form").addEventListener("submit", async function (e) {
   e.preventDefault();
 
@@ -12,11 +13,15 @@ document.getElementById("login-form").addEventListener("submit", async function 
     
     console.log("Clinic Info сохранён:", localStorage.getItem("clinicInfo"));
     console.log("Clinic ID сохранён:", localStorage.getItem("clinic_id"));
+    console.log("Doctor ID сохранён:", localStorage.getItem("doctor_id"));
+
     window.location.href = "index.html";
   } else {
     alert("Invalid email or password. Please try again.");
   }
 });
+
+
 
 // Функция для отправки запроса с логином и паролем
 async function sendLoginRequest(login, password) {
@@ -43,6 +48,12 @@ async function sendLoginRequest(login, password) {
 
       localStorage.setItem("clinicInfo", JSON.stringify(responseData.clinicInfo));
       localStorage.setItem("clinic_id", responseData.clinic_id);
+      localStorage.setItem("doctor_id", responseData.doctor_id);
+      localStorage.setItem("role", responseData.role);
+      localStorage.setItem("userId", responseData.userId);
+
+      
+      
       
       return true; // Возвращаем true, если вход успешен
     } else {

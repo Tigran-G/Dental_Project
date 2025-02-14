@@ -17,6 +17,10 @@ public:
     nlohmann::json Create_User(const nlohmann::json& json);
     nlohmann::json Create_Doctor(const nlohmann::json& json);
     nlohmann::json GetDoctors(const nlohmann::json& json);
+    nlohmann::json GetDoctor_by_id(int doctor_id);
+
+    std::string getCurrentDatabase(sql::Connection* conn);
+
     
 private:
     sql::Connection* connection;

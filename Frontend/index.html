@@ -30,7 +30,7 @@
         <header>
             <div id="clinic-name" class="app-name"></div>
             <div class="doctor-name">
-                <span>Dr. White</span>
+                <span id="user-name"></span>
                 <img src="/home/tigran/Pictures/Doctor.png" alt="Doctor Photo" class="doctor-photo">
             </div>
         </header>
@@ -39,28 +39,29 @@
         <!-- Карточки общей информации -->
         <section class="overview">
             <div class="card">
-                    <span class="emoji">👥</span>
-                    <h3>Количество пациентов<h3>
-                    <p>45</p>
-                </div>
+                <span class="emoji">👥</span>
+                <h3>Количество пациентов</h3>
+                <p id="patient-count">Загрузка...</p>
             </div>
             
             <div class="card">
                 <span class="emoji">📝</span>
                 <h3>Предстоящие записи</h3>
-                <p>12</p>
+                <p id="appointments-count">Загрузка...</p>
             </div>
             <div class="card">
                 <span class="emoji">🏦</span>
                 <h3>Доход за месяц</h3>
-                <p>$15,000</p>
+                <p id="monthly-revenue">Загрузка...</p>
             </div>
             <div class="card">
                 <span class="emoji">📦</span>
                 <h3>Запасы материалов</h3>
-                <p>Низкие запасы</p>
+                <p id="inventory-status">Загрузка...</p>
             </div>
-            <div class="schedule">
+        <!-- </section> -->
+        
+        <class="schedule">
                 <h3>Расписание стоматолога на сегодня</h3>
                 <table id="scheduleTable">
                     <thead>
@@ -81,9 +82,11 @@
         <section class="charts">
             <div class="chart">
                 <h3>Динамика доходов</h3>
+                <canvas id="revenueChart"></canvas>
             </div>
             <div class="chart">
                 <h3>Загруженность расписания</h3>
+                <canvas id="scheduleChart"></canvas>
             </div>
         </section>
 

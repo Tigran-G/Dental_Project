@@ -24,6 +24,7 @@ using response = boost::beast::http::response<boost::beast::http::string_body>;
 void AddPatient(const request &req, response &res, DataBase &db);
 void Show_Today_Patient(const request &req, response &res, DataBase &db);
 void Search_Patient(const request &req, response &res, DataBase &db);
+void Show_Today_Patient_by_doctor_id(const request &req, response &res, DataBase &db);
 
 
 void PatientsEvantsInitalaizer(EvantSwitch& evantSwitch);

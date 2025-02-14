@@ -21,8 +21,8 @@ class EvantSwitch{
 public:
     void addEvant(std::string EvantName, FunctionPtr);
     FunctionPtr getEvantHendler(request& request);
-private:
     std::string getCleanTarget(std::string target);
+private:
 private:
     std::map<std::string, FunctionPtr> evantsMap;
 };

@@ -2,35 +2,7 @@
 #include "../Evants_HPP/doctor.hpp"
 
 
-void login(const request &req, response &res, DataBase &db){
-    nlohmann::json json = nlohmann::json::parse(req.body());
 
-    nlohmann::json answerJson;
-    answerJson = db.login(json);
-
-    if(!answerJson.empty()){
-        res.result(boost::beast::http::status::ok);
-    }else{
-        res.result(boost::beast::http::status::unauthorized);
-    }
-    res.set(boost::beast::http::field::content_type, "application/json");
-    res.body() = answerJson.dump();
-}
-
-void Create_an_account(const request &req, response &res, DataBase &db){
-    
-    nlohmann::json json = nlohmann::json::parse(req.body());
-    nlohmann::json answerjson;
-
-    answerjson = db.Create_an_account(json);
-    if(!answerjson.empty()){
-        res.result(boost::beast::http::status::ok);
-    }else{
-        res.result(boost::beast::http::status::unauthorized);
-    }
-    res.set(boost::beast::http::field::content_type, "application/json");
-    res.body() = answerjson.dump();
-}
 
 void AddUser(const request &req, response &res, DataBase &db){
     std::cout << "AddUser in userTables.cpp called \n";
@@ -60,7 +32,5 @@ void AddUser(const request &req, response &res, DataBase &db){
 }
 
 void usersEvantsInitalaizer(EvantSwitch& evantSwitch){
-    evantSwitch.addEvant("/login", login);
-    evantSwitch.addEvant("/create_an_acount", Create_an_account);
     evantSwitch.addEvant("/add-user", AddUser);
 }

@@ -48,35 +48,53 @@
         </section>
 
         <!-- Добавить пользователя -->
-        <section class="add-user">
-            <h2>Добавить пользователя</h2>
-            <label for="user-name">Имя пользователя:</label>
-            <input type="text" id="user-name" placeholder="Введите Имя">
-        
-            <label for="user-address">Адрес пользователя:</label>
-            <input type="text" id="user-address" placeholder="Введите Адрес">
-        
-            <label for="user-phone">Телефон пользователя:</label>
-            <input type="text" id="user-phone" placeholder="Введите Телефон пользователя">
-        
-            <label for="user-role">Роль пользователя:</label>
-            <select id="user-role">
-                <option value="admin">Admin</option>
-                <option value="doctor">Doctor</option>
-                <option value="boss">Boss</option>
-            </select>
-        
-            <!-- Поле для специализации, которое будет добавляться динамически -->
-            <div id="specialization-container"></div>
-        
-            <label for="login">Логин:</label>
-            <input type="text" id="login" placeholder="Введите Логин">
-        
-            <label for="password">Пароль:</label>
-            <input type="text" id="password" placeholder="Введите Пароль">
-        
-            <button id="add-user-button">Сохранить</button>
-        </section>
+       <!-- Добавить пользователя -->
+<section class="add-user">
+    <h2>Добавить пользователя</h2>
+    
+    <label for="first-name">Имя:</label>
+    <input type="text" id="first-name" placeholder="Введите имя">
+
+    <label for="last-name">Фамилия:</label>
+    <input type="text" id="last-name" placeholder="Введите фамилию">
+
+    <label for="middle-name">Отчество:</label>
+    <input type="text" id="middle-name" placeholder="Введите отчество">
+
+    <label for="specialization">Специализация:</label>
+    <input type="text" id="specialization" placeholder="Введите специализацию">
+
+    <label for="working">Работает:</label>
+    <select id="working">
+        <option value="true">Да</option>
+        <option value="false">Нет</option>
+    </select>
+
+    <label for="address">Адрес:</label>
+    <input type="text" id="address" placeholder="Введите адрес">
+
+    <label for="phone">Телефон:</label>
+    <input type="text" id="phone" placeholder="Введите телефон">
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="Введите email">
+
+    <label for="user-role">Роль пользователя:</label>
+    <select id="user-role">
+        <option value="admin">Admin</option>
+        <option value="doctor">Doctor</option>
+        <option value="boss">Boss</option>
+    </select>
+
+    <label for="login">Логин:</label>
+    <input type="text" id="login" placeholder="Введите логин">
+
+    <label for="passw">Пароль:</label>
+    <input type="password" id="passw" placeholder="Введите пароль">
+
+    <button id="add-user-button">Сохранить</button>
+</section>
+
         
 
         <!-- Системные настройки -->

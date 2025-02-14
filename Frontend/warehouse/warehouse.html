@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,46 +27,70 @@
             <p>Мониторинг и управление материалами клиники</p>
         </header>
 
-        <!-- Общая информация -->
-        <section class="statistics">
-            <h2>Общая информация</h2>
-            <p><strong>Общее количество наименований:</strong> <span id="total-items">0</span></p>
-            <p><strong>Остаток критических запасов:</strong> <span id="low-stock-items">0</span></p>
+        <!-- Форма добавления товара -->
+        <section class="add-item">
+            <h2>Добавить материал</h2>
+            <form id="addForm">
+                <label for="name">Название:</label>
+                <input type="text" id="name" required>
+
+                <label for="quantity">Количество:</label>
+                <input type="number" id="quantity" required>
+
+                <label for="status">Статус:</label>
+                <input type="text" id="status" required>
+
+                <button type="submit">Добавить</button>
+            </form>
         </section>
 
-        <!-- Таблица товаров -->
+        <!-- Поиск товара по ID -->
+        <section class="search-item">
+            <h2>Поиск материала</h2>
+            <input type="number" id="searchId" placeholder="Введите ID материала">
+            <button onclick="searchItemById()">Найти</button>
+            <p id="searchResult"></p>
+        </section>
+
+        <!-- Список всех товаров -->
         <section class="inventory">
             <h2>Список материалов</h2>
-            <button id="add-item-button">Добавить материал</button>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Название</th>
-                        <th>Количество</th>
-                        <th>Минимальный остаток</th>
-                        <th>Статус</th>
-                        <th>Действия</th>
-                    </tr>
-                </thead>
-                <tbody id="inventory-table">
-                    <!-- Данные будут добавлены динамически -->
-                </tbody>
-            </table>
+            <ul id="inventoryList">
+                <!-- Данные загружаются динамически -->
+            </ul>
         </section>
 
-        <!-- Форма добавления -->
-        <section id="add-item-form" class="hidden">
-            <h2>Добавить материал</h2>
-            <label for="item-name">Название:</label>
-            <input type="text" id="item-name">
-            <label for="item-quantity">Количество:</label>
-            <input type="number" id="item-quantity">
-            <label for="item-minimum">Минимальный остаток:</label>
-            <input type="number" id="item-minimum">
-            <button id="save-item">Сохранить</button>
-            <button id="cancel-add-item">Отмена</button>
+        <!-- Отображение товаров с низким запасом -->
+        <section class="low-stock">
+            <h2>Материалы с низким запасом</h2>
+            <ul id="lowStockList">
+                <!-- Данные загружаются динамически -->
+            </ul>
+        </section>
+
+        <!-- История склада -->
+        <section class="history">
+            <h2>История склада</h2>
+            <button onclick="getHistory()">Обновить историю</button>
+            <ul id="historyList">
+                <!-- Данные загружаются динамически -->
+            </ul>
         </section>
     </main>
+
+    <script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const role = localStorage.getItem("role");
+        const doctor_id = localStorage.getItem("doctor_id");
+
+        if (role === "doctor") {
+            // Если врач, скрываем выбор доктора и подставляем свой ID
+            document.getElementById("doctor_id").style.display = "none";
+            document.getElementById("doctorLabel").style.display = "none";
+        } 
+        // Удалена проверка для админа, так как ему не нужно выбирать доктора
+    });
+    </script>
 
     <script src="warehouse.js"></script>
 </body>

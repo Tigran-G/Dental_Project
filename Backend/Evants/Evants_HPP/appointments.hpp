@@ -23,6 +23,7 @@ using response = boost::beast::http::response<boost::beast::http::string_body>;
 
 void AddAppointments_visit(const request &req, response &res, DataBase &db);
 void Get_Today_Appointments(const request &req, response &res, DataBase &db);
+void Get_Today_Appointments_by_doctor_id(const request &req, response &res, DataBase &db);
 void AddAppointments(const request &req, response &res, DataBase &db);
 
 

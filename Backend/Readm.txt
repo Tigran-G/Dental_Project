@@ -1,0 +1,31 @@
+Запросы на главную страницу
+
+🔍 Информация о врачах
+get_doctor_by_id(doctor_id)	
+get_doctors(admin)
+
+
+📆 Расписание на сегодня	
+get_today_appointments_by_doctor_id(doctor_id)	
+get_today_appointments(admin)
+
+
+📦 Склад	
+❌	 (doctor)
+get_inventory(admin)
+
+
+💵 Финансы
+get_financial_operations_by_doctor_id(doctor_id)	
+get_financial_operations(admin)
+
+
+🔔 Уведомления	
+get_notifications_by_doctor_id(doctor_id)	
+get_notifications(admin)
+
+
+📊 Статистика	
+get_stats_by_doctor_id(doctor_id)
+get_stats(admin)
+

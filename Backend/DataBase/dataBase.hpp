@@ -9,6 +9,7 @@
 #include "DB_Procedure.hpp"
 #include "DB_Course.hpp"
 #include "DB_Finance.hpp"
+#include "DB_Inventory.hpp"
 
 #include <nlohmann/json.hpp>
 #include <cppconn/connection.h>
@@ -27,6 +28,10 @@
 #include <boost/archive/iterators/base64_from_binary.hpp>
 #include <boost/archive/iterators/transform_width.hpp>
 #include <sstream>
+#include <boost/beast/core.hpp>
+#include <boost/beast/http.hpp>
+#include <boost/asio.hpp>
+#include <boost/beast/http/verb.hpp>
 
 class DataBase : public DB_Documents,
                  public DB_Appointments,
@@ -36,7 +41,8 @@ class DataBase : public DB_Documents,
                  public DB_Clinic,
                  public DB_Procedure,
                  public DB_Course,
-                 public DB_Finance{
+                 public DB_Finance,
+                 public DB_Inventory{
 public:
     // Constructor
     DataBase(sql::Connection* conn);

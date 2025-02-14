@@ -10,6 +10,8 @@ void evantSwitchInitalaiz(EvantSwitch &evantsMap){
    AppointmentsEvantsInitalaizer(evantsMap);
    DoctorEvantsInitalaizer(evantsMap);
    CoursesEvantsInitalaizer(evantsMap);
+   Create_an_account_EvantsInitalaizer(evantsMap);
+   InventoryEvantsInitalaizer(evantsMap);
 }
 
 nlohmann::json getConfig(){

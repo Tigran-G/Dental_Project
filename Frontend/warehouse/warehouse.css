@@ -3,15 +3,21 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     display: flex;
+    background-color: #f4f6f9;
+    color: #333;
 }
 
 /* Sidebar */
 .sidebar {
-    width: 200px;
+    width: 220px;
     background-color: #2c3e50;
     color: #ecf0f1;
     height: 100vh;
     padding-top: 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    overflow-y: auto;
 }
 
 .sidebar nav ul {
@@ -26,62 +32,78 @@ body {
 .sidebar nav ul li a {
     color: #ecf0f1;
     text-decoration: none;
-    padding: 10px 20px;
+    padding: 12px 20px;
     display: block;
+    transition: 0.3s;
+    font-size: 16px;
 }
 
+.sidebar nav ul li a:hover,
 .sidebar nav ul li a.active {
     background-color: #3498db;
+    border-left: 4px solid #ffffff;
 }
 
 /* Main Content */
 main {
     flex: 1;
     padding: 20px;
-    background-color: #ecf0f1;
+    margin-left: 240px;
+    max-width: 1000px;
 }
 
 header h1 {
-    font-size: 24px;
-    margin-bottom: 10px;
+    font-size: 26px;
+    margin-bottom: 5px;
+    color: #2c3e50;
 }
 
 header p {
     color: #7f8c8d;
+    font-size: 14px;
 }
 
-/* Statistics */
-.statistics {
+/* Форма добавления товара */
+.add-item, .search-item, .inventory, .low-stock, .history {
     background-color: #ffffff;
-    padding: 15px;
-    border-radius: 5px;
+    padding: 20px;
+    border-radius: 8px;
     box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
     margin-bottom: 20px;
 }
 
-.statistics p {
-    margin: 10px 0;
-    font-size: 16px;
+.add-item h2, .search-item h2, .inventory h2, .low-stock h2, .history h2 {
+    font-size: 20px;
+    color: #2c3e50;
+    margin-bottom: 15px;
 }
 
-/* Inventory */
-.inventory table {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: #ffffff;
-    border-radius: 5px;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+form {
+    display: flex;
+    flex-direction: column;
 }
 
-.inventory th, .inventory td {
+label {
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+input {
     padding: 10px;
+    margin-bottom: 10px;
     border: 1px solid #bdc3c7;
-    text-align: left;
+    border-radius: 5px;
+    font-size: 14px;
 }
 
-.inventory th {
-    background-color: #3498db;
-    color: #ffffff;
+/* Поиск товара */
+.search-item input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    font-size: 14px;
 }
 
 button {
@@ -91,18 +113,50 @@ button {
     border: none;
     border-radius: 5px;
     cursor: pointer;
-    margin-top: 10px;
+    transition: 0.3s;
+    font-size: 14px;
 }
 
-.hidden {
-    display: none;
+button:hover {
+    background-color: #2980b9;
 }
 
-/* Add Item Form */
-#add-item-form {
-    background-color: #ffffff;
-    padding: 15px;
-    border-radius: 5px;
-    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
-    margin-top: 20px;
+/* Список товаров */
+.inventory ul, .low-stock ul, .history ul {
+    list-style: none;
+    padding: 0;
+}
+
+.inventory li, .low-stock li, .history li {
+    padding: 10px;
+    border-bottom: 1px solid #ecf0f1;
+}
+
+.inventory li:last-child, .low-stock li:last-child, .history li:last-child {
+    border-bottom: none;
+}
+
+/* Медиа-запросы для адаптивности */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    main {
+        margin-left: 200px;
+        padding: 15px;
+    }
+
+    header h1 {
+        font-size: 22px;
+    }
+
+    .add-item, .search-item, .inventory, .low-stock, .history {
+        padding: 15px;
+    }
+
+    button {
+        padding: 8px 15px;
+        font-size: 13px;
+    }
 }

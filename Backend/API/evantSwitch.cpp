@@ -32,10 +32,9 @@ FunctionPtr EvantSwitch::getEvantHendler(request& request){
         functionPointer = it->second;
     } else{
 
-        std::cout << "clean target = " << cleanTarget << std::endl;
+        std::cout << "clean target not found = " << cleanTarget << std::endl;
     }
 
     return functionPointer;
-     
 
 }

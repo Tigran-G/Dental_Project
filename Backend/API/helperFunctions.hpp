@@ -7,6 +7,8 @@
 #include "../Evants/Evants_HPP/procedures.hpp"
 #include "../Evants/Evants_HPP/doctor.hpp"
 #include "../Evants/Evants_HPP/course.hpp"
+#include "../Evants/Evants_HPP/account_create.hpp"
+#include "../Evants/Evants_HPP/inventory.hpp"
 
 #include <boost/beast/http/status.hpp>
 #include <nlohmann/json_fwd.hpp>

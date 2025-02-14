@@ -16,9 +16,6 @@ using response = boost::beast::http::response<boost::beast::http::string_body>;
 using FunctionPtr = void(*)(const request&, response&, DataBase&);
 
     
-void login(const request &req, response &res, DataBase &db);
-
-void Create_an_account(const request &req, response &res, DataBase &db);
 
 void AddUser(const request &req, response &res, DataBase &db);
 

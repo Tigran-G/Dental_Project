@@ -1,616 +1,861 @@
-const doctorId = 2; // Пример doctor_id
+const savedClinicInfo = localStorage.getItem("clinicInfo");
+const clinic_id = Number(localStorage.getItem("clinic_id"));
+const doctor_id = localStorage.getItem("doctor_id");
+const role = localStorage.getItem("role");
+const url = 'http://localhost:9091';
+const calendarContainer = document.getElementById('calendar-container');
+const overlay = document.getElementById('overlay');
+const timeContainer = document.getElementById('time-container');
+const monthYear = document.getElementById('month-year');
+const calendarDates = document.getElementById('calendar-dates');
+let currentDate = new Date();
+let doctors = [];
+
+const selectedDateElement = document.getElementById('selected-date');
+
+let selectedDate = new Date(); // Initialize with today’s date
+let currentView = "month";     // Default to month view
+let startDate = null;
+let endDate = null;
+const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const calendarContent = document.getElementById("calendar-sidebar");
+const calendarTitle = document.getElementById("right_calendar-title");
+const prevButton = document.getElementById("prev-period");
+const nextButton = document.getElementById("next-period");
 
 
-// Calendar
-document.addEventListener('DOMContentLoaded', () => {
-  const calendarContent = document.getElementById("calendar-content");
-  const calendarTitle = document.getElementById("calendar-title");
-  const prevButton = document.getElementById("prev-period");
-  const nextButton = document.getElementById("next-period");
 
-  let currentDate = new Date();
-  let currentView = "month";
-  let startDate = null;
-  let endDate = null;
+const showCalendarButton = document.getElementById('show-calendar');
 
-  const weekDays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const timeSlots = document.getElementById('time-slots');
+const durationSelect = document.getElementById('duration');
 
-  // Функция запроса записей в диапазоне дат
-  function fetchAppointments(start, end) {
-    fetch('http://localhost:9091/get_selected_appotiments', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ doctor_id: doctorId, start_date: start, end_date: end })
-    })
-    .then(response => response.json())
-    .then(data => {
-      console.log(`Записи с ${start} по ${end}:`, data);
-      renderAppointmentsTable(data);
-    })
-    .catch(error => console.error('Ошибка при получении записей:', error));
-  }
+// Function to request appointments within a date range
+async function fetchSelectedAppointments(startDate, endDate) {
+    return await postData(
+        role === "doctor" ? "get_selected_appotiments_by_doctor_id" : "get_selected_appotiments",
+        { clinic_id: clinic_id, doctor_id: doctor_id || undefined, startDate, endDate }
+    );
+}
 
-  // Функция выбора даты и отправки запроса
-  function selectDate(dayDiv, dayDate) {
+// Function to select a date and send request
+function selectDate(dayDiv, dayDate) {
     const dateStr = dayDate.toISOString().split('T')[0];
 
     if (!startDate) {
-      startDate = dateStr;
-      endDate = null;
-      document.querySelectorAll(".day.selected").forEach(d => d.classList.remove("selected"));
-      dayDiv.classList.add("selected");
-    } else if (!endDate) {
-      if (new Date(dateStr) >= new Date(startDate)) {
-        endDate = dateStr;
-        highlightSelectedRange();
-        fetchAppointments(startDate, endDate);
-      } else {
         startDate = dateStr;
         endDate = null;
         document.querySelectorAll(".day.selected").forEach(d => d.classList.remove("selected"));
         dayDiv.classList.add("selected");
-      }
+    } else if (!endDate) {
+        if (new Date(dateStr) >= new Date(startDate)) {
+            endDate = dateStr;
+            highlightSelectedRange();
+            fetchSelectedAppointments(startDate, endDate);
+        } else {
+            startDate = dateStr;
+            endDate = null;
+            document.querySelectorAll(".day.selected").forEach(d => d.classList.remove("selected"));
+            dayDiv.classList.add("selected");
+        }
     } else {
-      startDate = dateStr;
-      endDate = null;
-      document.querySelectorAll(".day.selected").forEach(d => d.classList.remove("selected"));
-      dayDiv.classList.add("selected");
-    }
-  }
-
-  // Подсветка выбранного диапазона
-  function highlightSelectedRange() {
-    document.querySelectorAll(".day").forEach(dayDiv => {
-      const dayDate = new Date(dayDiv.dataset.date);
-      if (startDate && endDate && dayDate >= new Date(startDate) && dayDate <= new Date(endDate)) {
+        startDate = dateStr;
+        endDate = null;
+        document.querySelectorAll(".day.selected").forEach(d => d.classList.remove("selected"));
         dayDiv.classList.add("selected");
-      }
-    });
-  }
+    }
+}
 
-  // Функция рендера календаря
-  function renderCalendar(view = "week") {
-    calendarContent.innerHTML = "";
+// Highlight the selected date range
+function highlightSelectedRange() {
+    document.querySelectorAll(".day").forEach(dayDiv => {
+        const dayDate = new Date(dayDiv.dataset.date);
+        if (startDate && endDate && dayDate >= new Date(startDate) && dayDate <= new Date(endDate)) {
+            dayDiv.classList.add("selected");
+            dayDiv.style.backgroundColor = 'red';  // Color selected date range in red
+        } else {
+            dayDiv.style.backgroundColor = '';  // Remove previous background color
+        }
+    });
+}
+
+// Render the calendar (week/month view)
+function renderCalendar(view = "month") {
+    calendarContent.innerHTML = ""; // Clear previous content
 
     if (view === "week") {
-      const startOfWeek = new Date(currentDate);
-      startOfWeek.setDate(currentDate.getDate() - currentDate.getDay());
-      calendarTitle.textContent = `Week of ${startOfWeek.toLocaleDateString()}`;
+        const startOfWeek = new Date(currentDate);
+        startOfWeek.setDate(currentDate.getDate() - currentDate.getDay()); // Start of the week (Sunday)
 
-      weekDays.forEach((day) => {
-        const dayDiv = document.createElement("div");
-        dayDiv.className = "day";
-        dayDiv.textContent = day;
-        calendarContent.appendChild(dayDiv);
-      });
+        calendarTitle.textContent = `Week of ${startOfWeek.toLocaleDateString()}`;
 
-      for (let i = 0; i < 7; i++) {
-        const dayDate = new Date(startOfWeek);
-        dayDate.setDate(startOfWeek.getDate() + i);
+        weekDays.forEach((day) => {
+            const dayDiv = document.createElement("div");
+            dayDiv.className = "day";
+            dayDiv.textContent = day;
+            calendarContent.appendChild(dayDiv);
+        });
 
-        const dayDiv = document.createElement("div");
-        dayDiv.className = "day";
-        dayDiv.textContent = dayDate.getDate();
-        dayDiv.dataset.date = dayDate.toISOString().split('T')[0];
+        for (let i = 0; i < 7; i++) {
+            const dayDate = new Date(startOfWeek);
+            dayDate.setDate(startOfWeek.getDate() + i);
 
-        if (dayDate.toDateString() === new Date().toDateString()) {
-          dayDiv.classList.add("today");
+            const dayDiv = document.createElement("div");
+            dayDiv.className = "day";
+            dayDiv.textContent = dayDate.getDate();
+            dayDiv.dataset.date = dayDate.toISOString().split('T')[0];
+
+            if (dayDate.toDateString() === new Date().toDateString()) {
+                dayDiv.classList.add("today");
+                //dayDiv.style.backgroundColor = 'green';  // Today's date in light blue
+            }
+
+            dayDiv.addEventListener("click", () => selectDate(dayDiv, dayDate));
+            calendarContent.appendChild(dayDiv);
         }
-
-        dayDiv.addEventListener("click", () => selectDate(dayDiv, dayDate));
-
-        calendarContent.appendChild(dayDiv);
-      }
     } else if (view === "month") {
-      calendarTitle.textContent = currentDate.toLocaleString("default", { month: "long", year: "numeric" });
+        calendarTitle.textContent = currentDate.toLocaleString("default", { month: "long", year: "numeric" });
 
-      weekDays.forEach((day) => {
-        const dayDiv = document.createElement("div");
-        dayDiv.className = "day";
-        dayDiv.textContent = day;
-        calendarContent.appendChild(dayDiv);
-      });
+        weekDays.forEach((day) => {
+            const dayDiv = document.createElement("div");
+            dayDiv.className = "day";
+            dayDiv.textContent = day;
+            calendarContent.appendChild(dayDiv);
+        });
 
-      const year = currentDate.getFullYear();
-      const month = currentDate.getMonth();
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const year = currentDate.getFullYear();
+        const month = currentDate.getMonth();
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-      for (let i = 0; i < firstDay; i++) {
-        const emptyDiv = document.createElement("div");
-        emptyDiv.className = "day empty";
-        calendarContent.appendChild(emptyDiv);
-      }
-
-      for (let day = 1; day <= daysInMonth; day++) {
-        const dayDate = new Date(year, month, day);
-        const dayDiv = document.createElement("div");
-        dayDiv.className = "day";
-        dayDiv.textContent = day;
-        dayDiv.dataset.date = dayDate.toISOString().split('T')[0];
-
-        if (day === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear()) {
-          dayDiv.classList.add("today");
+        for (let i = 0; i < firstDay; i++) {
+            const emptyDiv = document.createElement("div");
+            emptyDiv.className = "day empty";
+            calendarContent.appendChild(emptyDiv);
         }
 
-        dayDiv.addEventListener("click", () => selectDate(dayDiv, dayDate));
+        for (let day = 1; day <= daysInMonth; day++) {
+            const dayDate = new Date(year, month, day);
+            const dayDiv = document.createElement("div");
+            dayDiv.className = "day";
+            dayDiv.textContent = day;
+            dayDiv.dataset.date = dayDate.toISOString().split('T')[0];
 
-        calendarContent.appendChild(dayDiv);
-      }
+            if (day === new Date().getDate() && month === new Date().getMonth() && year === new Date().getFullYear()) {
+                dayDiv.classList.add("today");
+                dayDiv.style.backgroundColor = 'lightblue';  // Today's date in light blue
+            }
+
+            dayDiv.addEventListener("click", () => selectDate(dayDiv, dayDate));
+            calendarContent.appendChild(dayDiv);
+        }
     }
 
     highlightSelectedRange();
-  }
+}
 
-  prevButton.addEventListener("click", () => {
+// Handle previous and next buttons for navigation
+prevButton.addEventListener("click", () => {
     if (currentView === "week") {
-      currentDate.setDate(currentDate.getDate() - 7);
+        currentDate.setDate(currentDate.getDate() - 7);
     } else if (currentView === "month") {
-      currentDate.setMonth(currentDate.getMonth() - 1);
+        currentDate.setMonth(currentDate.getMonth() - 1);
     }
     renderCalendar(currentView);
-  });
+});
 
-  nextButton.addEventListener("click", () => {
+nextButton.addEventListener("click", () => {
     if (currentView === "week") {
-      currentDate.setDate(currentDate.getDate() + 7);
+        currentDate.setDate(currentDate.getDate() + 7);
     } else if (currentView === "month") {
-      currentDate.setMonth(currentDate.getMonth() + 1);
+        currentDate.setMonth(currentDate.getMonth() + 1);
     }
     renderCalendar(currentView);
-  });
-
-  renderCalendar(currentView);
 });
 
+// Initial render
+renderCalendar(currentView);
 
 
-// // Открытие модального окна для добавления записи на прием
-function openAppointmentModal() {
-  // Загружаем список врачей, пациентов и процедур
-  loadDoctors();
-  searchPatient(); //?Harcakana
-  loadProcedures();
+function openCalendarFromModal() {
+  console.log("Кнопка 'Время' в модальном окне нажата");
 
-  //loadPatients();
+  const modal = document.getElementById('appointment-modal');
+  const calendarContainer = document.getElementById('calendar-container');
+  const overlay = document.getElementById('overlay');
+  const sectionTime = document.getElementById('Time');
 
-  document.getElementById("addAppointmentModal").style.display = "block";
-}
+  if (!modal || !calendarContainer || !overlay || !sectionTime) {
+    console.error("Ошибка: Не найдены элементы модального окна или календаря!");
+    return;
+  }
 
-// Закрытие модального окна
-function closeAppointmentModal() {
-  document.getElementById("addAppointmentModal").style.display = "none";
-}
+  // Закрываем модальное окно
+  modal.classList.add('hidden');
 
+  // Показываем секцию с календарём и затемняем фон
+  sectionTime.classList.remove('hidden'); // ✅ Показываем всю секцию
+  calendarContainer.classList.remove('hidden'); // ✅ Показываем сам календарь
+  overlay.classList.remove('hidden'); // ✅ Затемняем фон
 
-fetch('http://localhost:9091/get_selected_appotiments', {
-  method: 'POST',
-  headers: {
-    'Content-Type': 'application/json'
-  },
-  body: JSON.stringify({ doctor_id: doctorId, date: selectedDate }) // Передаём выбранную дату
-})
+  // Рендерим календарь
+  showCalendar();
 
-
-function loadDoctors() {
-  fetch('http://localhost:9091/get_doctors', {
-      method: 'POST',  // Указываем, что это POST-запрос
-      headers: {
-          'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({})  // Передаем тело запроса, если оно нужно (например, пустой объект)
-  })
-  .then(response => response.json())
-  .then(data => {
-      let doctorSelect = document.getElementById("doctorSelect");
-      data.documents.forEach(doctor => {  // Используем data.documents
-          let option = document.createElement("option");
-          option.value = doctor.id;
-          option.textContent = `${doctor.id} ${doctor.user_name} ${doctor.doctorspecialization} ${doctor.user_phone} ${doctor.user_address}`;
-          doctorSelect.appendChild(option);
-      });
-  })
-  .catch(error => {
-      console.error('Error:', error);  // Логируем ошибки, если они возникнут
-  });
+  console.log("Календарь открыт!");
 }
 
 
-
-
-
-
-// Проверка доступности времени
-function checkAppointmentAvailability(doctorId, date, duration) {
-  fetch(`http://localhost:9091/check_availability`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ doctorId, date, duration })
-  })
-  .then(response => response.json())
-  .then(data => {
-      if (data.isAvailable) {
-          // Если доступно, сохраняем
-          saveAppointment();
-      } else {
-          alert('Выбранное время не доступно для этого врача. Пожалуйста, выберите другое время.');
-      }
-  });
-}
-
-function saveAppointment() {
-  const doctor_id = document.getElementById("doctorSelect").value;
- 
-  const patient_id = document.getElementById("patientSelect").value;
- 
-  const priceInput = document.getElementById("procedurePrice").value;
-  const price = priceInput.trim() ? priceInput : "0";
- 
-  const duration = document.getElementById("procedureDuration").value;
- 
-  const date = document.getElementById("appointmentDate").value;
-
-  // Получаем значения или ставим дефолтные
-  const procedureInput = document.getElementById("procedureName").value;
-  const procedure_id = procedureInput.trim() ? procedureInput : "Посещение"; // Default "Посещение"
-
-  const statusInput = document.getElementById("appointmentStatus").value;
-  const status = statusInput.trim() ? statusInput : "Запланирован"; // Default "Запланирован"
-
-  fetch('http://localhost:9091/add_appointment', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ doctor_id, patient_id, procedure_id, price, duration, date, status })
-  })
-  .then(response => response.json())
-  .then(() => {
-      alert('Запись на прием успешно сохранена!');
-  })
-  .catch(error => {
-      console.error('Ошибка при сохранении записи:', error);
-      alert('Произошла ошибка при сохранении записи.');
-  });
+// Инициализация календаря
+function showCalendar() {
+  renderChoose_Calendar(new Date());
+  calendarContainer.classList.remove('hidden');
+  timeContainer.classList.add('hidden');
+  overlay.classList.remove('hidden');
 }
 
 
+// Функция для рендера выбора даты в календаре
+function renderChoose_Calendar(date) {
+  const year = date.getFullYear();
+  const month = date.getMonth();
+  const firstDayOfMonth = (new Date(year, month, 1).getDay() + 6) % 7; // Смещение, чтобы неделя начиналась с понедельника
+  const lastDateOfMonth = new Date(year, month + 1, 0).getDate();
+  const calendarDates = document.getElementById('calendar-dates');
+  const monthYear = document.getElementById('month-year');
 
-
-document.addEventListener('DOMContentLoaded', () => {
-
-  fetch('http://localhost:9091/get_today_appointments', {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json'
-    },
-    body: JSON.stringify({ doctor_id: doctorId })
-  })
-  .then(response => response.json())
-  .then(data => {
-    console.log('Сегодняшние записи:', data);
-    renderAppointmentsTable(data);
-    showNextAppointment(data);
-  })
-  .catch(error => console.error('Ошибка при получении записей на сегодня:', error));
-});
-
-
-document.addEventListener('DOMContentLoaded', () => {
-  const weekButton = document.getElementById('weekButton'); // Кнопка "Week"
-  const monthButton = document.getElementById('monthButton'); // Кнопка "Month"
-
-  // Функция для загрузки еженедельных записей
-  function fetchWeekAppointments() {
-    fetch('http://localhost:9091/get_week_appotiments', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ doctor_id: doctorId })
-    })
-    .then(response => response.json())
-    .then(data => {
-      console.log('Еженедельные записи:', data);
-      renderAppointmentsTable(data);
-    })
-    .catch(error => console.error('Ошибка при получении еженедельных записей:', error));
+  if (!calendarDates || !monthYear) {
+    console.error("Ошибка: Элементы календаря не найдены!");
+    return;
   }
 
-  // Функция для загрузки ежемесячных записей
-  function fetchMonthAppointments() {
-    fetch('http://localhost:9091/get_month_appotiments', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ doctor_id: doctorId })
-    })
-    .then(response => response.json())
-    .then(data => {
-      console.log('Ежемесячные записи:', data);
-      renderAppointmentsTable(data);
-    })
-    .catch(error => console.error('Ошибка при получении ежемесячных записей:', error));
+  monthYear.textContent = date.toLocaleString('ru-RU', { month: 'long', year: 'numeric' });
+  calendarDates.innerHTML = '';
+
+  // Заполняем пустые ячейки перед началом месяца
+  for (let i = 0; i < firstDayOfMonth; i++) {
+    const emptyDate = document.createElement('div');
+    emptyDate.classList.add('empty-date');
+    calendarDates.appendChild(emptyDate);
   }
 
-  // Назначаем обработчики событий кнопкам
-  if (weekButton) {
-    weekButton.addEventListener('click', fetchWeekAppointments);
-  }
+  // Заполняем даты месяца
+  for (let i = 1; i <= lastDateOfMonth; i++) {
+    const dateElement = document.createElement('div');
+    dateElement.textContent = i;
+    dateElement.classList.add('date');
 
-  if (monthButton) {
-    monthButton.addEventListener('click', fetchMonthAppointments);
-  }
-});
+    const currentDate = new Date(year, month, i);
+    dateElement.dataset.date = currentDate.toISOString().split('T')[0];
 
-document.addEventListener('DOMContentLoaded', () => {
-  const calendar = document.getElementById('calendar'); // Предположим, у тебя есть элемент с id="calendar"
+    // Подсветка сегодняшнего дня
+    if (
+      i === new Date().getDate() &&
+      month === new Date().getMonth() &&
+      year === new Date().getFullYear()
+    ) {
+      dateElement.classList.add('today');
+    }
 
-  function fetchSelectedAppointments(selectedDate) {
-    fetch('http://localhost:9091/get_selected_appotiments', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({ doctor_id: doctorId, date: selectedDate }) // Передаём выбранную дату
-    })
-    .then(response => response.json())
-    .then(data => {
-      console.log('Записи на выбранную дату:', data);
-      renderAppointmentsTable(data);
-    })
-    .catch(error => console.error('Ошибка при получении записей:', error));
-  }
-
-  // Привязываем функцию к событию выбора даты в календаре
-  if (calendar) {
-    calendar.addEventListener('change', (event) => {
-      const selectedDate = event.target.value; // Получаем дату из input'а календаря
-      fetchSelectedAppointments(selectedDate);
+    // Добавление кликабельности на дату
+    dateElement.addEventListener('click', () => {
+      selectedDate = currentDate;
+      showTimeSelection(selectedDate);
     });
+
+    calendarDates.appendChild(dateElement);
   }
+}
+
+
+
+// Переход между месяцами
+document.getElementById('prev-month').addEventListener('click', () => {
+  currentDate.setMonth(currentDate.getMonth() - 1);
+  renderCalendar(currentDate);
+});
+
+document.getElementById('next-month').addEventListener('click', () => {
+  currentDate.setMonth(currentDate.getMonth() + 1);
+  renderCalendar(currentDate);
 });
 
 
-// Функция для рендеринга таблицы
-function renderAppointmentsTable(appointments) {
-  const tableBody = document.querySelector("#appointments-table tbody");
-  tableBody.innerHTML = ""; // Очищаем таблицу перед добавлением новых данных
 
-  appointments.forEach(appointment => {
-    const row = document.createElement("tr");
+// Показываем выбор времени после выбора даты
+function showTimeSelection(date) {
+  if (!date) return;
+  calendarContainer.classList.add('hidden');
+  timeContainer.classList.remove('hidden');
+  selectedDateElement.textContent = `Выбранная дата: ${date.toLocaleDateString('ru-RU')}`;
+  renderTimeSlots();
+}
 
-    // Время
-    const timeCell = document.createElement("td");
-    timeCell.textContent = appointment.appointment_time; // Показываем время из ответа
-    row.appendChild(timeCell);
+// Закрытие календаря/выбора времени при клике на overlay
+overlay.addEventListener('click', () => {
+  calendarContainer.classList.add('hidden');
+  timeContainer.classList.add('hidden');
+  overlay.classList.add('hidden');
+});
 
-    // Пациент (имя + фамилия)
-    const patientCell = document.createElement("td");
-    const patientLink = document.createElement("a");
-    patientLink.href = `./showpatients.html?id=${appointment.appointment_id}`; // Добавляем ID записи в ссылку
-    patientLink.textContent = `${appointment.patient_info.first_name} ${appointment.patient_info.last_name}`;
-    patientCell.appendChild(patientLink);
-    row.appendChild(patientCell);
+// Генерация временных слотов
+function renderTimeSlots() {
+  if (!selectedDate) return;
+  const duration = parseInt(durationSelect.value, 10) || 30;
+  timeSlots.innerHTML = '';
 
-    // Процедура (по умолчанию "Посещение")
-    const procedureCell = document.createElement("td");
-    procedureCell.textContent = appointment.procedure_name?.trim() ? appointment.procedure_name : "Посещение";
-    row.appendChild(procedureCell);
-
-    // Статус (по умолчанию "Запланирован")
-    const statusCell = document.createElement("td");
-    const status = appointment.status?.trim() ? appointment.status : "Запланирован";
-    statusCell.className = `status ${status.toLowerCase()}`;
-    statusCell.textContent = status;
-    row.appendChild(statusCell);
-
-    // Действия (кнопка "View details")
-    const actionsCell = document.createElement("td");
-    const viewButton = document.createElement("button");
-    viewButton.textContent = "View details";
-    viewButton.onclick = () => viewAppointmentDetails(appointment.appointment_id);
-    actionsCell.appendChild(viewButton);
-    row.appendChild(actionsCell);
-
-    // Добавляем строку в таблицу
-    tableBody.appendChild(row);
-  });
+  for (let hours = 8; hours < 20; hours++) {
+    for (let minutes = 0; minutes + duration <= 60; minutes += duration) {
+      const timeString = `${hours.toString().padStart(2, '0')}:${minutes.toString().padStart(2, '0')}`;
+      const timeButton = document.createElement('button');
+      timeButton.textContent = timeString;
+      timeButton.classList.add('time-button');
+      timeButton.addEventListener('click', () => setAppointmentTime(selectedDate, timeString));
+      timeSlots.appendChild(timeButton);
+    }
+  }
 }
 
 
-// Функция отображения следующего приёма
-function showNextAppointment(appointments) {
-  const notificationMessage = document.getElementById("notification-message");
 
-  // Фильтруем будущие приёмы (если есть)
-  const now = new Date();
-  const upcomingAppointments = appointments.filter(appointment => {
-    const appointmentTime = new Date(`2025-01-30T${appointment.appointment_time}`); // Подставляем текущую дату
-    return appointmentTime > now;
-  });
+// ==================== ВЫБОР ВРЕМЕНИ ====================
+function setAppointmentTime(date, time) {
+  if (!date || !time) {
+    console.error("Ошибка: Дата или время не выбраны!");
+    return;
+  }
 
-  // Если есть будущие приёмы — находим ближайший
-  if (upcomingAppointments.length > 0) {
-    upcomingAppointments.sort((a, b) => new Date(`2025-01-30T${a.appointment_time}`) - new Date(`2025-01-30T${b.appointment_time}`));
-    const nextAppointment = upcomingAppointments[0];
-    notificationMessage.textContent = `Upcoming Procedure: ${nextAppointment.procedure_name} at ${nextAppointment.appointment_time}`;
+  const selectedTime = `${date.toLocaleDateString('ru-RU')} ${time}`;
+  const appointmentTimeElement = document.getElementById('selected-appointment-time');
+
+  if (!appointmentTimeElement) {
+    console.error("Ошибка: Элемент #selected-appointment-time не найден!");
+    return;
+  }
+
+  // Обновляем выбранное время в модальном окне
+  appointmentTimeElement.textContent = `Выбрано: ${selectedTime}`;
+  appointmentTimeElement.dataset.datetime = selectedTime;
+
+  console.log("Выбранное время:", selectedTime);
+
+  // Закрываем выбор времени и возвращаем модальное окно
+  document.getElementById('time-container').classList.add('hidden');
+  document.getElementById('overlay').classList.add('hidden');
+  document.getElementById('appointment-modal').classList.remove('hidden');
+}
+
+
+function checkIfAdmin() {
+  
+  if (role === 'admin') {
+      // Показываем выбор доктора
+      document.getElementById('doctor-select-container').classList.remove('hidden');
   } else {
-    notificationMessage.textContent = "No upcoming procedures for today.";
+      // Скрываем выбор доктора, если не админ
+      document.getElementById('doctor-select-container').classList.add('hidden');
   }
 }
 
-// Функция обработки клика по "View details"
-function viewAppointmentDetails(appointmentId) {
-  // Здесь можно добавить переход на страницу с деталями
-  window.location.href = `../Pacient/showpatients.html?id=${appointmentId}`;
-}
 
-// Search patient
+// Получить список процедур
+async function loadProcedures() {
+  try {
+      const data = await postData("get_procedures_type", { clinic_id });
+      
+      // Ensure that the response is an array (not in a 'documents' property)
+      if (!Array.isArray(data)) {
+          console.error("Ошибка загрузки процедур: Ожидаем массив.", data);
+          return [];
+      }
 
-// Функция для поиска пациента по введенным данным
-function searchPatient() {
-  // Получаем значения для поиска
-  const firstName = document.getElementById("firstName").value;
-  const lastName = document.getElementById("lastName").value;
-  const middleName = document.getElementById("middleName").value;
-  const phone = document.getElementById("phone").value;
-
-  // Отправляем запрос на сервер
-  fetch('http://localhost:9091/Search_Patient', {
-      method: 'POST',
-      headers: {
-          'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-          FirstName: firstName,
-          LastName: lastName,
-          MiddleName: middleName,
-          Phone: phone
-      })
-  })
-  .then(response => response.json())
-  .then(data => {
-      // Отображаем результаты поиска
-      displaySearchResults(data);
-  })
-  .catch(error => {
-      console.error('Error:', error);
-  });
-}
-
-// Функция для отображения найденных пациентов
-function displaySearchResults(data) {
-  const patientSelect = document.getElementById("patientSelect");
-  patientSelect.innerHTML = '';  // Очистить предыдущие результаты
-
-  if (data.message || data.error) {
-      alert(data.message || data.error);  // Покажем сообщение, если пациентов не найдено
-      return;
+      // If successful, return the procedures
+      return data;
+  } catch (error) {
+      // Handle errors if the API request fails
+      console.error("Ошибка запроса процедур:", error);
+      return [];
   }
+}
 
-  // Добавляем найденных пациентов в выпадающий список
-  data.forEach(patient => {
-      let option = document.createElement("option");
+
+// Function to load patients from the server
+async function loadPatients() {
+  try {
+      const data = await postData("Search_Patient", { clinic_id });
+
+      // Ensure the response is an array
+      if (!Array.isArray(data)) {
+          console.error("Ошибка загрузки пациентов: Ожидаем массив.", data);
+          return [];
+      }
+
+      return data; // Return the array of patients
+  } catch (error) {
+      console.error("Ошибка запроса пациентов:", error);
+      return [];
+  }
+}
+
+// Function to populate the patient list
+async function populatePatientList() {
+  const patients = await loadPatients(); // Fetch patients from the API
+
+  const patientSelect = document.getElementById('patient-select');
+  patientSelect.innerHTML = ""; // Clear previous options
+
+  // Add default "Select a patient" option
+  const defaultOption = document.createElement('option');
+  defaultOption.textContent = "Пациент";
+  patientSelect.appendChild(defaultOption);
+
+  // Add each patient as an option
+  patients.forEach(patient => {
+      const option = document.createElement('option');
       option.value = patient.id;
-      option.textContent = `${patient.FirstName} ${patient.LastName} ${patient.MiddleName} ${patient.Phone}`;
+      option.textContent = `${patient.FirstName} ${patient.LastName} ${patient.MiddleName} (${patient.Phone})`;
       patientSelect.appendChild(option);
   });
 }
 
-// Функция для сохранения выбранного пациента на фронтенде
-function saveSelectedPatient() {
-  const patientSelect = document.getElementById("patientSelect");
-  const selectedPatientId = patientSelect.value;
+// Function to search patients based on input value
+async function searchPatient() {
+  const searchValue = document.getElementById('search-patient').value.toLowerCase();
+  const patientSelect = document.getElementById('patient-select');
 
-  // Сохраняем данные пациента в глобальную переменную или состояние
-  const selectedPatient = {
-      id: selectedPatientId,
-      name: patientSelect.options[patientSelect.selectedIndex].text
-  };
+  // Fetch patients from the API
+  const patients = await loadPatients();
 
-  console.log("Selected Patient:", selectedPatient);
-  // Здесь можно сохранить выбранного пациента в глобальном состоянии, например, в localStorage, или в другом месте
+  // Clear current list, add default option
+  patientSelect.innerHTML = "<option>Пациент</option>";
+
+  if (searchValue.trim() === "") {
+    // If search input is empty, populate the full list
+    populatePatientList();
+    return;
+  }
+
+  // Filter patients based on search value (name or phone)
+  const filteredPatients = patients.filter(patient => {
+      return patient.FirstName.toLowerCase().includes(searchValue) || patient.Phone.includes(searchValue);
+  });
+
+  // Add filtered patients to the select options
+  filteredPatients.forEach(patient => {
+      const option = document.createElement('option');
+      option.value = patient.id;
+      option.textContent = `${patient.FirstName} ${patient.LastName} ${patient.MiddleName} (${patient.Phone})`;
+      patientSelect.appendChild(option);
+  });
 }
+document.getElementById("patient-select").addEventListener("change", async function () {
+  const patientId = this.value;
+  if (!patientId) return;
 
+  const activeCoursesContainer = document.getElementById("active-courses-container");
+  const activeCoursesDiv = document.getElementById("active-courses");
+  activeCoursesContainer.classList.add("hidden"); // По умолчанию скрываем
 
-function loadProcedures() {
-  fetch('http://localhost:9091/get_procedures_type', {
-      method: 'POST',
-      headers: {
-          'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({})  // Отправляем пустой JSON
-  })
-  .then(response => response.json())
-  .then(data => {
-      console.log("Полученные процедуры:", data);
+  try {
+      // Запрос на активные процедуры пациента
+      const response = await fetch(`${url}/GetActiveCoursePatient`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ clinic_id: Number(clinic_id), doctor_id, patient_id: patientId })
+      });
+      const data = await response.json();
 
-      if (!Array.isArray(data)) {
-          throw new Error("Ошибка: сервер вернул не массив!");
+      if (!data.course_id || data.procedures.length === 0) {
+          console.log("Нет активных процедур, ничего не меняем.");
+          return; // ✅ Если нет активных процедур — ничего не делаем
       }
 
-      let procedureSelect = document.getElementById("procedureSelect");
-      let priceInput = document.getElementById("procedurePrice");
-      let durationInput = document.getElementById("procedureDuration");
+      console.log(`✅ У пациента есть активные процедуры`);
 
-      procedureSelect.innerHTML = ""; // Очищаем select перед добавлением новых опций
+      let addedProcedureIds = new Set();
+      activeCoursesDiv.innerHTML = ""; // Очищаем список активных курсов
 
-      let proceduresMap = new Map(); // Сохраняем процедуры для быстрого доступа
+      data.procedures.forEach(proc => {
+          // Добавляем активные процедуры в список выбора
+          const option = document.createElement("option");
+          option.value = proc.id;
+          option.textContent = `⭐ ${proc.name}`;
+          document.getElementById("procedure-select").prepend(option);
+          addedProcedureIds.add(proc.id);
 
-      // Флаг для проверки, найден ли id = 1
-      let isDefaultSet = false;
-
-      data.forEach(procedure => {
-          let option = document.createElement("option");
-          option.value = procedure.id;
-          option.textContent = `${procedure.name}`;
-          procedureSelect.appendChild(option);
-
-          proceduresMap.set(procedure.id, { ...procedure }); // Сохраняем копию объекта
-
-          // Устанавливаем значение по умолчанию, если id = 1
-          if (procedure.id === 1 && !isDefaultSet) {
-              procedureSelect.value = procedure.id;  // Устанавливаем выбранное значение
-              priceInput.value = procedure.price;    // Устанавливаем цену по умолчанию
-              durationInput.value = procedure.duration_minutes;
-              isDefaultSet = true;
-          }
+          // Добавляем в отдельный блок
+          const courseItem = document.createElement("div");
+          courseItem.classList.add("active-course-item");
+          courseItem.textContent = `🔹 ${proc.name} (${proc.category}) - ${proc.price}₽`;
+          activeCoursesDiv.appendChild(courseItem);
       });
 
-      // Обработчик изменения выбора процедуры
-      procedureSelect.addEventListener('change', function() {
-          const selectedProcedure = proceduresMap.get(Number(procedureSelect.value));
-          if (selectedProcedure) {
-              priceInput.value = selectedProcedure.price;  // Обновляем цену
-              durationInput.value = selectedProcedure.duration_minutes;  // Обновляем длительность
-          }
-      });
+      activeCoursesContainer.classList.remove("hidden"); // Показываем блок с активными курсами
+  } catch (error) {
+      console.error("❌ Ошибка загрузки активных процедур пациента:", error);
+  }
+});
 
-      // Обработчик изменения цены
-      priceInput.addEventListener('input', function() {
-          const selectedProcedure = proceduresMap.get(Number(procedureSelect.value));
-          if (selectedProcedure) {
-              selectedProcedure.price = parseFloat(priceInput.value) || 0;  // Обновляем цену в объекте
-          }
-      });
 
-      // Обработчик изменения длительности
-      durationInput.addEventListener('input', function() {
-          const selectedProcedure = proceduresMap.get(Number(procedureSelect.value));
-          if (selectedProcedure) {
-              selectedProcedure.duration_minutes = parseInt(durationInput.value) || 0;  // Обновляем длительность
-          }
-      });
+async function openAppointmentModal() {
+  checkIfAdmin();
+  populatePatientList();
+  populateDoctorList();
+  const modal = document.getElementById("appointment-modal");
+  modal.classList.remove("hidden"); // ✅ Убираем скрытие
+  modal.classList.add("visible");   // ✅ Добавляем видимость
+  const procedureSelect = document.getElementById("procedure-select");
+  procedureSelect.innerHTML = "";
+  
+  let storedProcedures = await loadProcedures();
+  
+  if (!Array.isArray(storedProcedures)) storedProcedures = [];
+  
+  if (storedProcedures.length === 0) {
+    alert("Нет доступных процедур.");
+    return;
+  }
+  
+  // Populate the procedure select options
+  storedProcedures.forEach(proc => {
+    const option = document.createElement("option");
+    option.value = JSON.stringify({
+      procedure_id: proc.id
+    });
+    option.textContent = `Процедура: ${proc.name} (${proc.category}) | Цена: ${proc.price} | Длительность: ${proc.duration_minutes} мин | Описание: ${proc.description}`;
+    procedureSelect.appendChild(option);
+  });
+  
+  // Add event listener for selecting a procedure
+  procedureSelect.addEventListener("change", function() {
+    const selectedOption = this.options[this.selectedIndex].text;
+    const parts = selectedOption.split('|'); // Разбиваем строку по "|"
+    
+    document.getElementById('procedure_name').textContent = parts[0]?.trim() || 'Не указано';
+    document.getElementById('description').textContent = parts[1]?.trim() || 'Не указано';
+    document.getElementById('price').placeholder = parts[2]?.trim() || '...';
+    document.getElementById('duration_minutes').placeholder = parts[3]?.trim() || '...';
+    document.getElementById('procedure_description').placeholder = parts[4]?.trim() || 'Не указано';
+  });
+  
 
-  })
-  .catch(error => console.error("Ошибка загрузки процедур:", error));
+
+  modal.classList.remove("hidden");
+}
+
+function closeAppointmentModal() {
+  const modal = document.getElementById('appointment-modal');
+  modal.classList.add('hidden');
+  modal.classList.remove('visible');
 }
 
 
+async function saveAppointment(event) {
+  event.preventDefault(); // Предотвращает изменение URL
 
-// Функция для сохранения процедуры
-function saveProcedure(doctorId, patientId) {
-  let procedureSelect = document.getElementById("procedureSelect");
-  let priceInput = document.getElementById("procedurePrice");
+  const urlParams = new URLSearchParams(window.location.search);
+  const doctorID = (role !== "admin") ? doctor_id : document.getElementById('doctor-select').value;
+  const patientId = Number(document.getElementById("patient-select").value); // Берём ID из select
+  const Course_Create_Date = new Date().toISOString().split('T')[0];
+  const Course_End_Date = new Date().toISOString().split('T')[0];
 
-  let selectedProcedure = procedures.find(p => p.id == procedureSelect.value);
-  let price = priceInput.value ? parseFloat(priceInput.value) : selectedProcedure.price;
+  const procedureSelect = document.getElementById('procedure-select');
+  if (!procedureSelect.value) {
+      alert("Выберите процедуру.");
+      return;
+  }
 
-  let requestData = {
-      doctor_id: doctorId,
+  const procedureData = JSON.parse(procedureSelect.value);
+  const selectedTime = document.getElementById('selected-appointment-time').dataset.datetime;
+  const toothInput = document.getElementById('tooth_number');
+  const tooth_id = toothInput.value ? Number(toothInput.value) : null; // Проверяем ввод
+  const current_price = Number(document.getElementById('procedure-price').value) || 0;
+  const current_duration_minutes = Number(document.getElementById('procedure-duration').value) || 0;
+  const notes = document.getElementById('procedure-description').value || "";
+
+  // Проверяем обязательные поля
+  if (!doctorID) {
+      alert("Ошибка: не определён ID доктора.");
+      return;
+  }
+
+  if (!patientId) {
+      alert("Ошибка: не выбран пациент.");
+      return;
+  }
+
+  if (!selectedTime) {
+      alert("Ошибка: выберите дату и время.");
+      return;
+  }
+
+  console.log("📌 Информация перед отправкой:", {
+      clinic_id,
+      doctor_id: doctorID,
       patient_id: patientId,
-      procedure_id: selectedProcedure.id,
-      price: price
+      procedure_type_id: Number(procedureData.procedure_id),
+      datetime: selectedTime,
+      tooth_id,
+      current_price,
+      duration_minutes: current_duration_minutes,
+      notes,
+      start_date: Course_Create_Date,
+      end_date: Course_End_Date
+  });
+
+  const requestBody = {
+      clinic_id,
+      doctor_id: Number(doctorID),
+      patient_id: patientId,
+      procedure_type_id: Number(procedureData.procedure_id),
+      datetime: selectedTime,
+      tooth_id,
+      current_price,
+      duration_minutes: current_duration_minutes,
+      notes,
+      start_date: Course_Create_Date,
+      end_date: Course_End_Date
   };
 
-  fetch("http://localhost:9091/set_procedure", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(requestData)
-  })
-  .then(response => response.json())
-  .then(data => alert(data.message))
-  .catch(error => console.error("Ошибка при сохранении процедуры:", error));
+  try {
+      const response = await fetch("http://localhost:9091/Create_course_and_appoitment", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(requestBody),
+      });
+
+      const data = await response.json();
+      if (response.ok && (data.status === "success" || data.message === "Запись добавлена успешно")) {
+          alert("Встреча успешно назначена!");
+          closeAppointmentModal();
+      } else {
+          console.error("Ошибка сервера:", data.message);
+          alert(`Ошибка: ${data.message}`);
+      }
+
+  } catch (error) {
+      console.error("Ошибка запроса:", error);
+      alert("Произошла ошибка. Попробуйте снова.");
+  }
 }
+
+// Открыть страницу с деталями записи
+function viewAppointmentDetails(appointmentId) {
+    window.location.href = `../Pacient/showpatients.html?id=${appointmentId}`;
+}
+
+async function displayNextAppointment(appointments) {
+  try {
+      const notificationMessage = document.getElementById("notification-message");
+
+      if (appointments && appointments.length > 0) {
+          // Сортируем встречи по времени, добавляя текущую дату
+          appointments.sort((a, b) => {
+              const aTime = new Date(`${new Date().toDateString()} ${a.appointment_time}`);
+              const bTime = new Date(`${new Date().toDateString()} ${b.appointment_time}`);
+              return aTime - bTime;
+          });
+
+          // Находим следующую встречу
+          const nextAppointment = appointments.find(appointment => new Date(`${new Date().toDateString()} ${appointment.appointment_time}`) > new Date());
+
+          if (nextAppointment) {
+              // Обновляем текст сообщения с информацией о следующем приёме
+              notificationMessage.textContent = `Next appointment: ${nextAppointment.appointment_time} ${nextAppointment.patient_info.FirstName} ${nextAppointment.patient_info.LastName}`;
+          } else {
+              // Если нет встреч, показываем сообщение о том, что встреч нет
+              notificationMessage.textContent = "No upcoming appointments.";
+          }
+      } else {
+          // Если нет данных о встречах, показываем соответствующее сообщение
+          notificationMessage.textContent = "No appointments for today.";
+      }
+  } catch (error) {
+      console.error("Error fetching appointments:", error);
+      document.getElementById("notification-message").textContent = "An error occurred. Please try again.";
+  }
+}
+
+
+// ==================== ФУНКЦИЯ ДЛЯ ОТПРАВКИ API-ЗАПРОСОВ ====================
+async function postData(endpoint, data) {
+    try {
+        console.log(`Запрос: ${endpoint}`, data);
+        const response = await fetch(`${url}/${endpoint}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        });
+
+        const result = await response.json();
+        console.log(`Ответ от сервера (${endpoint}):`, result);
+        return result;
+    } catch (error) {
+        console.error(`Ошибка запроса (${endpoint}):`, error);
+        return null;
+    }
+}
+
+// ==================== ЗАПРОСЫ НА ПОЛУЧЕНИЕ ВСТРЕЧ ====================
+
+// Получить приёмы на сегодня
+async function getTodayAppointments() {
+    return await postData(
+        role === "doctor" ? "get_today_appointments_by_doctor_id" : "get_today_appointments",
+        { clinic_id, doctor_id: role === "doctor" ? doctor_id : undefined }
+    );
+}
+
+// Получить приёмы на неделю
+async function fetchWeekAppointments() {
+    return await postData(
+        role === "doctor" ? "get_week_appointments_by_doctor_id" : "get_week_appointments",
+        { clinic_id, doctor_id: role === "doctor" ? doctor_id : undefined }
+    );
+}
+
+// Получить приёмы на месяц
+async function fetchMonthAppointments() {
+    return await postData(
+        role === "doctor" ? "get_month_appointments_by_doctor_id" : "get_month_appointments",
+        { clinic_id, doctor_id: role === "doctor" ? doctor_id : undefined }
+    );
+}
+
+// Получить записи на выбранный диапазон дат
+async function fetchSelectedAppointments(startDate, endDate) {
+    return await postData(
+        role === "doctor" ? "get_selected_appointments_by_doctor_id" : "get_selected_appointments",
+        { clinic_id, doctor_id: role === "doctor" ? doctor_id : undefined, start_date: startDate, end_date: endDate }
+    );
+}
+
+// Проверить доступность времени
+async function checkAppointmentAvailability(doctorId, date, duration) {
+    const data = await postData("check_availability", { clinic_id, doctor_id: doctorId, date, duration });
+
+    if (data?.isAvailable) {
+        saveAppointment();
+    } else {
+        alert('Выбранное время недоступно для этого врача. Выберите другое время.');
+    }
+}
+
+// ==================== ЗАПРОСЫ НА ПОЛУЧЕНИЕ ДАННЫХ ====================
+
+
+
+
+// Получить список врачей
+async function loadDoctors() {
+  const data = await postData("get_doctors", { clinic_id });
+
+  if (!Array.isArray(data?.documents)) {
+      console.error("Ошибка загрузки врачей:", data);
+      return;
+  }
+
+  // Store the doctors list (data.documents) in localStorage
+  localStorage.setItem("doctors", JSON.stringify(data.documents));  // Use JSON.stringify to store an array
+
+}
+
+
+
+// Пример функции для заполнения списка докторов (для администраторов)
+function populateDoctorList() {
+  const doctors = JSON.parse(localStorage.getItem("doctors")); // Parse the JSON string to get the array
+  
+  if (!doctors || !Array.isArray(doctors)) {
+    console.error("Список врачей не найден или поврежден.");
+    return;
+  }
+
+  const doctorSelect = document.getElementById('doctor-select');
+  
+  doctors.forEach(doctor => {
+    const option = document.createElement('option');
+    option.value = doctor.id;
+    option.textContent = `${doctor.first_name} ${doctor.last_name} (${doctor.specialization})`;
+    doctorSelect.appendChild(option);
+  });
+}
+
+
+function renderAppointmentsTable(appointments) {
+  const tableBody = document.querySelector('#appointments-table tbody'); // Получаем tbody таблицы
+
+  // Очищаем таблицу перед добавлением новых данных
+  tableBody.innerHTML = '';
+
+  if (!appointments || appointments.length === 0) {
+      const row = document.createElement('tr');
+      const cell = document.createElement('td');
+      cell.colSpan = 5; // Это объединяет все ячейки в строке
+      cell.textContent = 'Нет доступных встреч';
+      row.appendChild(cell);
+      tableBody.appendChild(row);
+      return;
+  }
+
+  appointments.forEach(appointment => {
+      const row = document.createElement('tr');
+
+      // Время встречи
+      const timeCell = document.createElement('td');
+      timeCell.textContent = appointment.appointment_time; // Используем правильное поле
+      row.appendChild(timeCell);
+
+      // Пациент
+      const patientCell = document.createElement('td');
+      patientCell.textContent = `${appointment.patient_info.FirstName} ${appointment.patient_info.LastName}` || 'Неизвестен';
+      row.appendChild(patientCell);
+
+      // Процедура
+      const procedureCell = document.createElement('td');
+      procedureCell.textContent = appointment.procedure_name || 'Неизвестна';
+      row.appendChild(procedureCell);
+
+      // Статус
+      const statusCell = document.createElement('td');
+      statusCell.textContent = appointment.status || 'Не указано';
+      row.appendChild(statusCell);
+
+      // Действия (например, кнопка для редактирования или удаления встречи)
+      const actionsCell = document.createElement('td');
+      const editButton = document.createElement('button');
+      editButton.textContent = 'Edit';
+      editButton.addEventListener('click', () => editAppointment(appointment));
+      actionsCell.appendChild(editButton);
+      row.appendChild(actionsCell);
+
+      tableBody.appendChild(row);
+  });
+}
+
+// ==================== ОБНОВЛЕНИЕ РАСПИСАНИЯ ====================
+document.addEventListener('DOMContentLoaded', async () => {
+
+    loadDoctors();
+    const weekButton = document.getElementById('weekButton');
+    const monthButton = document.getElementById('monthButton');
+
+    if (weekButton) {
+        weekButton.addEventListener('click', async () => {
+            const data = await fetchWeekAppointments();
+            renderAppointmentsTable(data);
+        });
+    }
+
+    if (monthButton) {
+        monthButton.addEventListener('click', async () => {
+            const data = await fetchMonthAppointments();
+            renderAppointmentsTable(data);
+        });
+    }
+
+    const appointments = await getTodayAppointments();
+    renderAppointmentsTable(appointments);
+
+     // Вызов функции для отображения следующего приёма
+    displayNextAppointment(appointments);
+});

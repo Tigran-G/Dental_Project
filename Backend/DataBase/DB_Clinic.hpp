@@ -14,7 +14,7 @@ public:
     
 public:
 
-    nlohmann::json getClinicInfo(sql::Connection* connection, int clinic_id);
+    nlohmann::json getClinicInfo(int clinic_id);
 
 private:
     sql::Connection* connection;

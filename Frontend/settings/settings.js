@@ -1,3 +1,6 @@
+const clinic_id = Number(localStorage.getItem("clinic_id"));
+console.log("Clinic_Id ", clinic_id);
+
 // Сохранение личных настроек
 document.getElementById("save-user-settings").addEventListener("click", () => {
     const username = document.getElementById("username").value;
@@ -32,14 +35,14 @@ document.addEventListener("DOMContentLoaded", () => {
     userRoleSelect.addEventListener("change", () => {
         if (userRoleSelect.value === "doctor") {
             // Если выбрана роль "Doctor", добавляем поле для специализации
-            if (!document.getElementById("doctor-specialization")) {
+            if (!document.getElementById("specialization")) {
                 const label = document.createElement("label");
-                label.setAttribute("for", "doctor-specialization");
+                label.setAttribute("for", "specialization");
                 label.textContent = "Специализация врача:";
 
                 const input = document.createElement("input");
                 input.type = "text";
-                input.id = "doctor-specialization";
+                input.id = "specialization";
                 input.placeholder = "Введите специализацию";
 
                 specializationContainer.appendChild(label);
@@ -53,61 +56,65 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Обработчик для кнопки "Сохранить"
     document.getElementById("add-user-button").addEventListener("click", async () => {
-        const userName = document.getElementById("user-name").value.trim();
-        const userAddress = document.getElementById("user-address").value.trim();
-        const userPhone = document.getElementById("user-phone").value.trim();
+        const firstName = document.getElementById("first-name").value.trim();
+        const lastName = document.getElementById("last-name").value.trim();
+        const middleName = document.getElementById("middle-name").value.trim();
+        const specialization = document.getElementById("specialization").value.trim();
+        const working = document.getElementById("working").value === "true";
+        const address = document.getElementById("address").value.trim();
+        const phone = document.getElementById("phone").value.trim();
+        const email = document.getElementById("email").value.trim();
         const userRole = document.getElementById("user-role").value.trim();
         const login = document.getElementById("login").value.trim();
-        const password = document.getElementById("password").value.trim();
-
-        // Специализация врача, если выбрана роль "Doctor"
-        let doctorSpecialization = "";
-        if (userRole === "doctor") {
-            const specializationInput = document.getElementById("doctor-specialization");
-            if (specializationInput) {
-                doctorSpecialization = specializationInput.value.trim();
-            }
+        const passw = document.getElementById("passw").value.trim();
+        
+        if (!firstName || !lastName || !login || !passw) {
+            alert("Пожалуйста, заполните все обязательные поля!");
+            return;
         }
-
-            try {
-                const requestBody = {
-                    userName,
-                    userAddress,
-                    userPhone,
-                    userRole,
-                    doctorSpecialization,
-                    login,
-                    password,
-                };
-
-                console.log(requestBody);
-                
-                const response = await fetch("http://localhost:9091/add-user", {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify(requestBody),
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    if (data.status === "success") {
-                        alert("Пользователь успешно добавлен!");
-                    } else {
-                        console.error("Ошибка сервера:", data.message);
-                        alert(`Ошибка: ${data.message}`);
-                    }
+    
+        const requestBody = {
+            first_name: firstName,
+            last_name: lastName,
+            middle_name: middleName,
+            specialization,
+            working,
+            address,
+            phone,
+            email,
+            userRole,
+            login,
+            passw,
+            clinic_id,
+        };
+    
+        console.log("Отправка данных:", requestBody);
+    
+        try {
+            const response = await fetch("http://localhost:9091/add-user", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(requestBody),
+            });
+    
+            if (response.ok) {
+                const data = await response.json();
+                if (data.status === "success") {
+                    alert("Пользователь успешно добавлен!");
                 } else {
-                    console.error("Ошибка запроса:", response.status);
-                    alert(`Ошибка сервера: ${response.status}`);
+                    console.error("Ошибка сервера:", data.message);
+                    alert(`Ошибка: ${data.message}`);
                 }
-            } catch (error) {
-                console.error("Ошибка запроса:", error);
-                alert("Произошла ошибка. Попробуйте снова.");
+            } else {
+                console.error("Ошибка запроса:", response.status);
+                alert(`Ошибка сервера: ${response.status}`);
             }
-       
+        } catch (error) {
+            console.error("Ошибка запроса:", error);
+            alert("Произошла ошибка. Попробуйте снова.");
+        }
     });
+    
 });
 
 

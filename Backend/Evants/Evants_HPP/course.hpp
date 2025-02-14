@@ -24,6 +24,7 @@ using response = boost::beast::http::response<boost::beast::http::string_body>;
 // void AddPatient(const request &req, response &res, DataBase &db);
 // void Show_Today_Patient(const request &req, response &res, DataBase &db);
 void Create_course_and_appoitment(const request &req, response &res, DataBase &db);
+void GetActiveCoursePatient(const request &req, response &res, DataBase &db);
 
 
 void CoursesEvantsInitalaizer(EvantSwitch& evantSwitch);

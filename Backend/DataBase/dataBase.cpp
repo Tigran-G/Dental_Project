@@ -14,14 +14,10 @@ DataBase::DataBase(sql::Connection* conn) : DB_Documents(conn),
                                             DB_Procedure(conn),
                                             DB_Course(conn),
                                             DB_Finance(conn),
+                                            DB_Inventory(conn),
                                             connection(conn) {}
 
-// //current year and month in 202402 format
-// int currentDate() {
-//     std::time_t t = std::time(nullptr);
-//     std::tm tm = *std::localtime(&t);
-//     return (tm.tm_year + 1900) * 100 + (tm.tm_mon + 1);
-// }
+
 
 nlohmann::json DataBase::fetchTableData(sql::Connection* connection, const std::string& tableName, int date) {
     nlohmann::json resultJson = nlohmann::json::array();

@@ -32,84 +32,140 @@
             <p><strong>Procedures Completed:</strong> <span id="completed-procedures">60%</span></p>
         </div>
 
-        <header>
-            <h1>Dr. Marley's Schedule</h1>
-            <p>Jan 1 - Jan 7</p>
-        </header>
+        
 
             <!-- Notification Block -->
         <div class="notification">
             <p id="notification-message">Loading upcoming appointment...</p>
         </div>
 
-        <div class="box">
-            <h2>Процедуры</h2>
-            <select id="proceduresSelect">
-                <!-- Опции будут загружаться динамически -->
-            </select>
-            <!-- <input type="text" id="newProcedure" placeholder="Новая процедура">
-            <button onclick="addProcedure()">Добавить</button> -->
-        </div>
+        
 
       
         
 
             <!-- Кнопка для открытия модального окна добавления записи на прием -->
-        <button id="quick-appointment" onclick="openAppointmentModal()">Добавить запись на прием</button>
+        <button class="sidebar-btn" onclick="openAppointmentModal()">Назначить встречу</button>
 
-        <!-- Модальное окно для добавления записи на прием -->
-        <div id="addAppointmentModal" class="modal">
-            <div class="modal-content">
-                <span class="close" onclick="closeAppointmentModal()">&times;</span>
-                <h2>Добавить запись на прием</h2>
+<!-- Модальное окно для добавления записи на прием -->
+<div id="appointment-modal" class="appointment-container hidden">
+    <h2>Назначить встречу</h2>
+    <form class="appointment-form">
+        <!-- Поиск пациента -->
+        <div class="form-group">
+            <label for="search-patient">Поиск пациента</label>
+            <input type="text" id="search-patient" placeholder="Введите имя, фамилию или телефон" oninput="searchPatient()">
+        </div>
+
+        <!-- Выбор пациента -->
+        <div class="form-group">
+            <label for="patient-select">Выберите пациента</label>
+            <select id="patient-select" name="patient">
+                <option>Пациент</option>
+                <!-- Динамически заполняем этот список через JavaScript -->
+            </select>
+        </div>
+
+
+        <!-- Процедура -->
+        <div class="form-group">
+            <label for="procedure-select">Выберите процедуру</label>
+            <select id="procedure-select" name="procedure">
+                <option>Процедура</option>
+            </select>
+        </div>
+
+        <!-- Активные курсы пациента -->
+        <div id="active-courses-container" class="form-group hidden">
+            <label for="active-courses">Активные курсы пациента:</label>
+            <div id="active-courses"></div>
+        </div>
+
+        
+        <!-- Выбор доктора (для администраторов) -->
+        <div id="doctor-select-container" class="form-group hidden">
+            <label for="doctor-select">Выберите доктора</label>
+            <select id="doctor-select" name="doctor">
+                <option>Доктор</option>
+                <!-- Динамически заполняем список докторов -->
+            </select>
+        </div>
+
+        <!-- Зуб -->
+         <div class="form-group">
+            <label for="tooth_number">Зуб</label>
+            <input type="number" id="tooth_number">
+        </div>
+
+
+
+        <!-- Цена -->
+        <div class="form-group">
+            <label for="procedure-price">Цена</label>
+            <input type="number" id="procedure-price">
+        </div>
+
+        <!-- Продолжительность -->
+        <div class="form-group">
+            <label for="procedure-duration">Продолжительность</label>
+            <input type="number" id="procedure-duration">
+        </div>
+
+        <!-- Комментарий -->
+        <div class="form-group">
+            <label for="procedure-description">Комментарий</label>
+            <input type="text" id="procedure-description">
+        </div>
+
+        <!-- Дата и время -->
+        <label id="time-select-label">Выберите дату и время:</label>
+        <button class="sidebar-btn" type="button" onclick="openCalendarFromModal()" id="show-calendar">Время</button>
+        <h3 id="selected-appointment-time"></h3>
+
+        <!-- Кнопки -->
+        <div class="form-actions">
+            <button class="btn-confirm" type="button" onclick="saveAppointment(event)">Назначить</button>
+            <button class="btn-cancel" onclick="closeAppointmentModal()">Отмена</button>
+        </div>
+    </form>
+</div>
+</div>
+
+        <section id="Time" class="section hidden">
+            <div id="overlay"></div>
+            <div class="section-container">
+                <div id="calendar-container" class="hidden">
+                  <div id="calendar">
+                    <div class="calendar-header">
+                      <button id="prev-month">←</button>
+                      <span id="month-year"></span>
+                      <button id="next-month">→</button>
+                    </div>
+                    <div class="calendar-days">
+                      <div>MON</div><div>TUE</div><div>WED</div><div>THU</div>
+                      <div>FRI</div><div>SAT</div><div>SUN</div>
+                    </div>
+                    <div id="calendar-dates"></div>
+                  </div>
+                </div>
+              
+                <div id="time-container" class="hidden">
+                  <h2>Meeting duration</h2>
+                  <select id="duration">
+                    <option value="15">15 minutes</option>
+                    <option value="30">30 minutes</option>
+                    <option value="60" selected>1 hour</option>
+                  </select>
+              
+                  <h3 id="selected-date"></h3>
+                  <div id="time-slots"></div>
+                  <button id="back-to-calendar">Back</button>
+                </div>
+              
                 
-                <!-- Форма назначения записи -->
-        <div class="appointment-form">
-            <h2>Назначить прием</h2>
-            <label for="doctorSelect">Выберите врача:</label>
-            <select id="doctorSelect"></select>
-
-            <label for="patientSelect">Выберите пациента:</label>
-            <div>
-                <input type="text" id="firstName" placeholder="Имя">
-                <input type="text" id="lastName" placeholder="Фамилия">
-                <input type="text" id="middleName" placeholder="Отчество">
-                <input type="text" id="phone" placeholder="Телефон">
-                <button onclick="searchPatient()">Поиск</button>
-              </div>
-            <select id="patientSelect"></select>
-
-            <label for="procedureSelect">Выберите процедуру:</label>
-            <select id="procedureSelect"></select>
-
-            <label for="procedurePrice">Цена:</label>
-            <input type="number" id="procedurePrice">
-            
-            <!-- <label for="procedureSelectButton">Выберите процедуру:</label>
-            <button id="procedureSelectButton" onclick="toggleProcedureList()">Выбрать процедуру</button>
-            
-            <div id="procedureList" style="display: none;">
-                <ul id="procedureListItems"></ul>
+              
             </div>
-            
-            <label for="procedureName">Название процедуры:</label>
-            <input type="text" id="procedureName" readonly>
-            
-            <label for="procedurePrice">Цена (можно изменить):</label>
-            <input type="number" id="procedurePrice" step="1000"> -->
-            
-
-
-            <label for="procedureDuration">Продолжительность (мин):</label>
-            <input type="number" id="procedureDuration" >
-
-            <label for="appointmentDate">Дата и время:</label>
-            <input type="datetime-local" id="appointmentDate">
-
-            <button id="saveAppointmentBtn">Сохранить запись</button>
-        </div>
-            </div>
-        </div>
+        </section>
 
         <div class="view-selector">
             <button id="weekButton">Week</button>
@@ -117,46 +173,38 @@
         </div>
         
         <!-- Вертикальный календарь -->
-<aside class="right-sidebar">
-    <div class="calendar">
-        <header class="calendar-header">
-          <h3 id="calendar-title">Week of Jan 1</h3>
-          <div class="calendar-controls">
-            <button id="prev-period">&lt;</button>
-            <button id="next-period">&gt;</button>
-          </div>
-        </header>
-        <div id="calendar-content" class="calendar-content">
-          <!-- Дни будут заполняться динамически -->
-        </div>
-      </div>
-    </div>
-
-    
-</aside>
+        <aside class="right-sidebar">
+            <div class="right_calendar">
+                <header class="right_calendar-header">
+                    <h3 id="right_calendar-title">Week of Jan 1</h3>
+                    <div class="right_calendar-controls">
+                        <button id="prev-period">&lt;</button>
+                        <button id="next-period">&gt;</button>
+                    </div>
+                </header>
+                <div id="calendar-sidebar" class="right_calendar-content">
+                    <!-- Days will be dynamically populated here -->
+                </div>
+            </div>
+        </aside>
         
 
-       
 
-
-
-
-        <!-- Table with Schedule -->
-        <!-- Table with Schedule -->
-<table id="appointments-table">
-    <thead>
-        <tr>
-            <th>Time</th>
-            <th>Patient</th>
-            <th>Procedure</th>
-            <th>Status</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        <!-- Данные загружаются динамически -->
-    </tbody>
-</table>
+            <!-- Table with Schedule -->
+    <table id="appointments-table">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Patient</th>
+                <th>Procedure</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Данные загружаются динамически -->
+        </tbody>
+    </table>
 
     </div>
     </main>

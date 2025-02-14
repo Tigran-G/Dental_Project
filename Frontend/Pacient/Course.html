@@ -12,8 +12,8 @@
         <h3>Курс лечения</h3>
         <button class="sidebar-btn" onclick="goBackToMainMenu()">Назад в главное меню</button>
         <button class="sidebar-btn" onclick="goBack()">Назад</button>
-        <button class="sidebar-btn" onclick="showSection('Rengen')">Рентген</button>
-        <button class="sidebar-btn" onclick="showSection('Time')" id="show-calendar">Время</button>
+        <button class="sidebar-btn" type="button" onclick="showSection('Rengen')">Рентген</button>
+        <button class="sidebar-btn" onclick="openAppointmentModal()">Назначить встречу</button>
     </aside>
     <!-- Правая часть -->
     <div class="content">
@@ -21,12 +21,69 @@
         <iframe id="bottom-frame" class="bottom-frame" src="../Procedurs/procedures.html"></iframe>
     </div>
 
+  
+
+    <div id="appointment-modal" class="appointment-container hidden">
+        <h2>Назначить встречу</h2>
+        <form class="appointment-form">
+          <!-- Procedure Dropdown -->
+          <div class="form-group">
+            <label for="procedure-select">Выберите процедуру</label>
+            <select id="procedure-select" name="procedure">
+              <option>Процедура</option>
+            </select>
+          </div>
+          
+          <!-- Name Input -->
+          <label id="procedure-name-label">Имя</label>
+          <div id="procedure-name" aria-labelledby="procedure-name-label"></div>
+          
+          <!-- <label id="procedure-category-label">Категория</label>
+          <div id="procedure-category" aria-labelledby="procedure-category-label"></div> -->
+
+          <label id="tooth_number-label">Зуб</label>
+          <div id="tooth_number" aria-labelledby="tooth_number-label"></div>
+          
+    
+          <!-- Price Input (Editable) -->
+          <div class="form-group">
+            <label for="procedure-price">Цена</label>
+            <input type="number" id="procedure-price">
+          </div>
+    
+          <!-- Duration Dropdown (Editable) -->
+          <div class="form-group">
+            <label for="procedure-duration">Продолжительность</label>
+            <input type="number" id="procedure-duration">
+          </div>
+    
+          <!-- Comment Input (Editable) -->
+          <div class="form-group">
+            <label for="procedure-description">Комментарий</label>
+            <input type="text" id="procedure-description">
+          </div>
+          
+          <!-- Date and Time -->
+          <label id="time-select-label">Выберите дату и время:</label>
+          <button class="sidebar-btn" type="button" onclick="openCalendarFromModal()" id="show-calendar">Время</button>
+            <h3 id="selected-appointment-time"></h3>
+            
+
+          <!-- Buttons -->
+          <div class="form-actions">
+            <button class="btn-confirm" type="button" onclick="saveAppointment(event)">Назначить</button>
+            <button class="btn-cancel" onclick="closeAppointmentModal()">Отмена</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    
+
+    
     <div class="sections-container">
         <!-- Секция Рентген -->
         <section id="Rengen" class="section hidden">
             <h2>Рентген</h2>
-            <button onclick="navigateToCourse()">Создать курс</button>
-            <button onclick="goBackToMainMenu()">Назад в главное меню</button>
             <table class="Rengen-table">
                 <thead>
                     <tr>

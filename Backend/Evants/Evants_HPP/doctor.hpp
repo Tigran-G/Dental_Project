@@ -22,5 +22,6 @@ using response = boost::beast::http::response<boost::beast::http::string_body>;
 
     void AddDoctor(const request &req, response &res, DataBase &db);
     void GetDoctors(const request &req, response &res, DataBase &db);
-    
+    void Get_Doctor_by_id(const request &req, response &res, DataBase &db);
+
     void DoctorEvantsInitalaizer(EvantSwitch& evantSwitch);

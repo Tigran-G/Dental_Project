@@ -18,6 +18,7 @@ set(SOURCES
     ./DataBase/DB_Patient.cpp
     ./DataBase/DB_Procedure.cpp
     ./DataBase/DB_User.cpp
+    ./DataBase/DB_Inventory.cpp
 
     ./API/evantSwitch.cpp
     ./API/helperFunctions.cpp
@@ -32,6 +33,8 @@ set(SOURCES
     ./Evants/Evants_CPP/appointments.cpp
     ./Evants/Evants_CPP/procedures.cpp
     ./Evants/Evants_CPP/course.cpp
+    ./Evants/Evants_CPP/account_create.cpp
+    ./Evants/Evants_CPP/inventory.cpp
 )
 
 add_executable(MyExecutable ${SOURCES})

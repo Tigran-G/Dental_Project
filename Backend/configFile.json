@@ -3,6 +3,6 @@
     "dataBasePort" : "3306",
     "serverPort"   : 9091,
     "dataBaseLogin" : "tigran",
-    "dataBaseName" : "Dent",
+    "dataBaseName" : "Auth",
     "dataBasePassword" : "123456"
 }

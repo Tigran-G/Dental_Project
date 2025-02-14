@@ -8,6 +8,10 @@
 #include <mysql_driver.h>
 #include <mysql_connection.h>
 #include <ctime>
+#include <iostream>
+#include <string>
+#include <algorithm>
+#include <random>
 
 class DB_Authentication{
 public:
@@ -18,7 +22,8 @@ public:
       // User authentication and create an account
     nlohmann::json login(const nlohmann::json& json);
     nlohmann::json Create_an_account(const nlohmann::json& json);
-  
+    bool CreateDatabaseAndTables(const std::string& db_name);
+
     
 private:
     sql::Connection* connection;

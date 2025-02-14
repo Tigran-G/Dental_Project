@@ -1,3 +1,0 @@
-/home/tigran/DENTIST/Backend/build/CMakeFiles/MyExecutable.dir
-/home/tigran/DENTIST/Backend/build/CMakeFiles/edit_cache.dir
-/home/tigran/DENTIST/Backend/build/CMakeFiles/rebuild_cache.dir

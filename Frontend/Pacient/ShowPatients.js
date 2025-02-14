@@ -1,3 +1,43 @@
+
+function getPatientIdFromURL() {
+    const urlParams = new URLSearchParams(window.location.search);
+    return urlParams.get('id');
+}
+
+// Function to fetch patient data by ID
+async function getPatientById(patientId) {
+    try {
+        const response = await fetch(`http://localhost:9091/patient/${patientId}`);
+
+        if (!response.ok) {
+            throw new Error('Patient not found');
+        }
+
+        const patient = await response.json();
+
+        // Now you can update the page with patient details
+        document.getElementById("patient-name").textContent = `${patient.FirstName} ${patient.LastName}`;
+        document.getElementById("patient-phone").textContent = `Телефон: ${patient.Phone}`;
+        document.getElementById("patient-email").textContent = `Email: ${patient.Email}`;
+        document.getElementById("patient-occupation").textContent = `Профессия: ${patient.Occupation}`;
+        document.getElementById("patient-address").textContent = `Адрес: ${patient.Address}`;
+        document.getElementById("patient-dateofbirth").textContent = `Дата рождения: ${patient.DateOfBirth}`;
+        // Add more patient details here as needed
+
+    } catch (error) {
+        console.error('Error fetching patient:', error);
+        document.getElementById("patient-details").textContent = "Произошла ошибка при загрузке данных пациента.";
+    }
+}
+
+// Call this function when the page loads
+document.addEventListener("DOMContentLoaded", function () {
+    const patientId = getPatientIdFromURL();
+    if (patientId) {
+        getPatientById(patientId);
+    }
+});
+
 const photoUploadInput = document.getElementById('photo-upload');
 const patientPhoto = document.getElementById('patient-photo');
 const uploadButton = document.getElementById('upload-button');
@@ -55,8 +95,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Функция для перехода к конфигуратору
     window.navigateToCourse = function () {
-        window.location.href = 'Course.html';
+        // Получаем параметр ID пациента из URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const patientId = urlParams.get('id'); 
+    
+        // Создаём ссылку на курс с параметром patientId
+        const link = document.createElement("a");
+        link.href = `Course.html?id=${patientId}`;  // Указываем ссылку на страницу с курсом
+    
+        // Добавляем ссылку в DOM, если нужно (если не нужно, можно просто использовать window.location.href)
+        document.body.appendChild(link);
+    
+        // Перенаправляем на страницу курса
+        link.click();  // Имитируем клик по ссылке, чтобы браузер открыл новый адрес
+    
+        // Удаляем ссылку из DOM, если она не нужна
+        document.body.removeChild(link);
     };
+    
 });
  // Назад
  function goBack() {
@@ -76,6 +132,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Загружаем список пациентов из localStorage
     const patients = JSON.parse(localStorage.getItem('patients'));
+
+    
 
     if (!patients) {
         alert("Данные пациентов не найдены!");

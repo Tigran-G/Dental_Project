@@ -1,23 +1,26 @@
 document.getElementById('createAccountForm').addEventListener('submit', async function (event) {
     event.preventDefault();
 
+    const name = document.getElementById('name').value;
+    const address = document.getElementById('address').value;
+    const phone = document.getElementById('phone').value;
+    const email = document.getElementById('email').value;
     const login = document.getElementById('login').value;
     const password = document.getElementById('password').value;
     const confirmPassword = document.getElementById('confirmPassword').value;
-    const role = document.getElementById('role').value;
-
+    const role = "admin";
+    
     const messageElement = document.getElementById('message');
-
     if (password !== confirmPassword) {
         messageElement.textContent = "Passwords do not match!";
         messageElement.style.color = "#d9534f";
         return;
     }
  
-    const userData = { login, password, role };
+    const userData = {name, address, phone, email, login, password, role };
 
     try {
-        const response = await fetch('http://localhost:9091/create_an_acount', {
+        const response = await fetch('http://localhost:9091/create_an_account', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',

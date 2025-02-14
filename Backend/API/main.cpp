@@ -14,12 +14,12 @@ int main(){
     short serverPort         = config["serverPort"];
 
     PoolParams poolParams;
-    poolParams.dataBaseHost = config["dataBaseHost"];
-    poolParams.dataBaseLogin = config["dataBaseLogin"];
-    poolParams.dataBaseName = config["dataBaseName"];
+    poolParams.dataBaseHost     = config["dataBaseHost"];
+    poolParams.dataBaseLogin    = config["dataBaseLogin"];
+    poolParams.dataBaseName     = config["dataBaseName"];
     poolParams.dataBasePassword = config["dataBasePassword"];
-    poolParams.dataBasePort = config["dataBasePort"];
-    poolParams.poolSize = 5;
+    poolParams.dataBasePort     = config["dataBasePort"];
+    poolParams.poolSize         = 10;
     ConnectionPool connectionsPool(poolParams);
    
     std::cout << "Server connected to data base \n";

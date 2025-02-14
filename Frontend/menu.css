@@ -326,24 +326,32 @@ header {
 .right-sidebar {
     width: 300px;
     position: fixed;
-    top: 0;
+    top: 80px; /* Учитываем заголовок */
     right: 0;
-    height: 100vh;
+    height: auto;
     background-color: #c0c0c0;
     padding: 20px;
     box-shadow: -2px 0 5px rgba(0, 0, 0, 0.1);
-    z-index: 1000;
-    margin-top: 120px; /* Отступ сверху для учета заголовка */
-    margin-right: 20px; /* Добавляем отступ справа, чтобы столбец не прилегал к краю */
 }
 
-.right-sidebar .calendar {
+/* Календарь */
+.calendar {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
     margin-bottom: 20px;
 }
 
-.right-sidebar .notifications {
-    margin-top: 20px;
+/* Уведомления */
+.notifications {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
+
 
 /* Стили для таблицы расписания */
 .schedule {
